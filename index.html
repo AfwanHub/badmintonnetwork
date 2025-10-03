@@ -3,87 +3,270 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Shuttle Hub | Master Your Badminton Game</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto+Slab:wght@700&display=swap" rel="stylesheet">
+    <title>Badminton Network</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuration for colors and font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-red': '#DC2626', // Vibrant Red (Energy)
+                        'secondary-blue': '#1D4ED8', // Cool Blue (Stability)
+                        'accent-orange': '#F59E0B',
+                        'bg-light': '#F9FAFB',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Georgia', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Custom styles for hero background and scroll behavior */
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url('https://placehold.co/1920x600/1D4ED8/FFFFFF?text=Dynamic+Badminton+Court');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Style for the fixed header transparency */
+        header {
+            backdrop-filter: blur(8px);
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+    </style>
 </head>
-<body>
+<body class="bg-bg-light text-gray-800">
 
-    <header>
-        <div class="logo">🏸 The Shuttle Hub</div>
-        <nav>
-            <a href="#">Find a Mentor</a>
-            <a href="#">Resources</a>
-            <a href="#">Community</a>
-            <a href="#" class="btn-secondary">Expert Login</a>
-        </nav>
+    <!-- Header & Navigation -->
+    <header class="fixed top-0 left-0 w-full shadow-lg z-50 transition duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <a href="#home" class="text-3xl font-bold text-primary-red">
+                🏸 Badminton Network
+            </a>
+            <nav class="hidden lg:flex space-x-6">
+                <a href="#basics" class="text-gray-700 hover:text-primary-red font-medium transition duration-200">Learn the Basics</a>
+                <a href="#training" class="text-gray-700 hover:text-primary-red font-medium transition duration-200">Technique & Routines</a>
+                <a href="#equipment" class="text-gray-700 hover:text-primary-red font-medium transition duration-200">Equipment Hub</a>
+                <a href="#analysis" class="text-gray-700 hover:text-primary-red font-medium transition duration-200">Match Analysis</a>
+                <a href="#community" class="text-gray-700 hover:text-primary-red font-medium transition duration-200">Community</a>
+                <a href="#profiles" class="text-gray-700 hover:text-primary-red font-medium transition duration-200">Pro Files</a>
+            </nav>
+            <button class="lg:hidden text-gray-700 hover:text-primary-red">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
     </header>
 
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <h1>Master Your Game. Find Your Mentor.</h1>
-                <p>The Shuttle Hub connects new badminton players with experienced coaches and enthusiasts for personalized training and skill development.</p>
-                <div class="hero-cta">
-                    <a href="#" class="btn-primary">I'm a Newcomer - Find a Mentor <i class="fas fa-search"></i></a>
-                    <a href="#" class="btn-primary-outline">I'm an Expert - Join Our Network</a>
+    <main class="pt-[70px]">
+        <!-- 1. Home / Hero Section -->
+        <section id="home" class="hero-bg h-screen flex items-center justify-center text-center">
+            <div class="max-w-4xl px-6">
+                <h1 class="text-6xl md:text-7xl font-extrabold text-white mb-6 leading-tight" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.8);">
+                    Master Badminton from Day One
+                </h1>
+                <p class="text-xl text-gray-200 mb-10 font-light">
+                    Your complete guide to understanding the rules, mastering the basics, and dominating the court.
+                </p>
+                <a href="#basics" class="inline-block px-10 py-4 text-lg font-bold bg-primary-red text-white rounded-full shadow-2xl shadow-primary-red/50 hover:bg-red-700 transform hover:scale-105 transition duration-300 ease-in-out">
+                    Start Your First Lesson <i class="fas fa-chevron-right ml-2"></i>
+                </a>
+            </div>
+        </section>
+        
+        <!-- 2. Learn the Basics Section -->
+        <section id="basics" class="py-20 md:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="text-4xl font-bold text-secondary-blue mb-12 text-center border-b-4 border-accent-orange inline-block pb-1">
+                    <i class="fas fa-book mr-3"></i> Learn the Basics: Rules, Court, & Scoring
+                </h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <!-- Card 1: Rules -->
+                    <div class="p-8 bg-bg-light rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-primary-red">
+                        <i class="fas fa-gavel text-4xl text-primary-red mb-4"></i>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-3">The Core Rules</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li>21-point rally scoring system.</li>
+                            <li>Best of three games wins the match.</li>
+                            <li>Faults occur when the shuttle hits the net during a serve or lands outside the lines.</li>
+                            <li>A let is called if an accidental interruption occurs.</li>
+                        </ul>
+                    </div>
+                    <!-- Card 2: Scoring -->
+                    <div class="p-8 bg-bg-light rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-secondary-blue">
+                        <i class="fas fa-trophy text-4xl text-secondary-blue mb-4"></i>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-3">Understanding Scoring</h3>
+                        <p class="text-gray-700 mb-4">
+                            Every rally scores a point. At 20-20, the game continues until one side has a two-point lead. The maximum score is 30.
+                        </p>
+                        <p class="font-bold text-accent-orange">
+                            <i class="fas fa-star mr-2"></i> Win by 2, Cap at 30!
+                        </p>
+                    </div>
+                    <!-- Card 3: Court -->
+                    <div class="p-8 bg-bg-light rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-accent-orange">
+                        <i class="fas fa-map-marked-alt text-4xl text-accent-orange mb-4"></i>
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-3">Court Dimensions</h3>
+                        <p class="text-gray-700">
+                            The court is 44 ft (13.4m) long. Pay attention to the distinction between the shorter, wider lines used for **doubles** and the longer, narrower lines used for **singles** serving.
+                        </p>
+                        <a href="#" class="text-secondary-blue hover:underline mt-3 block font-medium">View Detailed Diagram &rarr;</a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="value-prop">
-            <h2>Why Choose The Shuttle Hub?</h2>
-            <div class="prop-container">
-                <div class="prop-card">
-                    <i class="fas fa-lightbulb icon-large"></i>
-                    <h3>Structured Learning</h3>
-                    <p>Access curated, level-based plans and high-quality video tips from top experts.</p>
-                </div>
-                <div class="prop-card">
-                    <i class="fas fa-handshake icon-large"></i>
-                    <h3>Verified Connection</h3>
-                    <p>Find local, certified, and background-checked mentors for safe, effective sessions.</p>
-                </div>
-                <div class="prop-card">
-                    <i class="fas fa-chart-line icon-large"></i>
-                    <h3>Track Your Growth</h3>
-                    <p>Track your progress, receive detailed feedback, and elevate your technique faster.</p>
+        <!-- 3. Technique & Training Section -->
+        <section id="training" class="py-20 md:py-28 bg-bg-light">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="text-4xl font-bold text-primary-red mb-12 text-center border-b-4 border-secondary-blue inline-block pb-1">
+                    <i class="fas fa-running mr-3"></i> Technique & Training Essentials
+                </h2>
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- Warm-up Routine -->
+                    <div class="bg-white p-8 rounded-xl shadow-xl">
+                        <h3 class="text-3xl font-bold text-secondary-blue mb-6">1. Your Pre-Game Warm-up Routine</h3>
+                        <p class="mb-4 text-gray-700">A proper warm-up prevents injury and improves performance. Always focus on dynamic stretching before hitting the court!</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start text-lg"><i class="fas fa-sync-alt text-primary-red mt-1 mr-3"></i> 5 min Dynamic Stretching (Arm swings, lunges, high knees)</li>
+                            <li class="flex items-start text-lg"><i class="fas fa-heartbeat text-primary-red mt-1 mr-3"></i> 3 min Cardio (Light jog or skipping)</li>
+                            <li class="flex items-start text-lg"><i class="fas fa-ruler-combined text-primary-red mt-1 mr-3"></i> 5 min Shuttle Feeds (Easy clears and drops to get a feel for the court)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Footwork & Grip -->
+                    <div class="bg-white p-8 rounded-xl shadow-xl">
+                        <h3 class="text-3xl font-bold text-primary-red mb-6">2. Grip & Footwork Fundamentals</h3>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="p-5 bg-bg-light rounded-lg">
+                                <i class="fas fa-hand-rock text-3xl text-accent-orange mb-2"></i>
+                                <h4 class="font-bold text-gray-900">The Grip</h4>
+                                <p class="text-sm text-gray-600">Master the **'handshake'** (forehand) grip and the simple **thumb-up** (backhand) modification.</p>
+                            </div>
+                            <div class="p-5 bg-bg-light rounded-lg">
+                                <i class="fas fa-shoe-prints text-3xl text-accent-orange mb-2"></i>
+                                <h4 class="font-bold text-gray-900">Footwork Clock</h4>
+                                <p class="text-sm text-gray-600">Always return to your **base position** (center). Use the lunge-step for front court and shuffle-step for the back.</p>
+                            </div>
+                        </div>
+                        <a href="#" class="mt-6 inline-block font-medium text-secondary-blue hover:text-primary-red transition">See Essential Drills & Video Examples &rarr;</a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="featured-experts">
-            <h2>Meet Our Top Rated Experts</h2>
-            <div class="mentor-list">
-                <div class="mentor-card">
-                    <img src="sarah-chen-mentor.jpg" alt="Sarah Chen Profile Photo" class="mentor-photo">
-                    <div class="mentor-info">
-                        <h3>Sarah Chen</h3>
-                        <p class="location"><i class="fas fa-map-marker-alt"></i> San Francisco, CA</p>
-                        <p class="focus">Focus: **Advanced Net Play**</p>
-                        <div class="rating"><i class="fas fa-star"></i> 4.9 (55 sessions)</div>
-                        <a href="#" class="btn-card">Book a Session</a>
+        <!-- 4. Equipment Hub Section -->
+        <section id="equipment" class="py-20 md:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="text-4xl font-bold text-accent-orange mb-12 text-center border-b-4 border-primary-red inline-block pb-1">
+                    <i class="fas fa-tools mr-3"></i> Your Essential Equipment Hub
+                </h2>
+                <div class="grid md:grid-cols-3 gap-10 text-center">
+                    <!-- Racket -->
+                    <div class="p-6 rounded-xl shadow-lg border-b-8 border-secondary-blue hover:shadow-xl transition">
+                        <i class="fas fa-baseball-ball text-5xl text-secondary-blue mb-4 transform rotate-45"></i>
+                        <h3 class="text-2xl font-bold mb-3">Racket Selection</h3>
+                        <p class="text-gray-700">Beginners should prioritize **lightweight** and **flexible** shafts. Avoid high-tension strings initially. Focus on control, not power!</p>
                     </div>
-                </div>
-                
-                <div class="mentor-card">
-                    <img src="mark-johnson-mentor.jpg" alt="Mark Johnson Profile Photo" class="mentor-photo">
-                    <div class="mentor-info">
-                        <h3>Mark Johnson</h3>
-                        <p class="location"><i class="fas fa-map-marker-alt"></i> New York, NY</p>
-                        <p class="focus">Focus: **Beginner Footwork**</p>
-                        <div class="rating"><i class="fas fa-star"></i> 4.7 (80 sessions)</div>
-                        <a href="#" class="btn-card">Book a Session</a>
+                    <!-- Shuttles -->
+                    <div class="p-6 rounded-xl shadow-lg border-b-8 border-primary-red hover:shadow-xl transition">
+                        <i class="fas fa-feather-alt text-5xl text-primary-red mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-3">Feather vs. Plastic Shuttles</h3>
+                        <p class="text-gray-700">Plastic (nylon) shuttles are **durable and cheaper** for practice. Feather shuttles are used for competitive play and offer a better, faster flight.</p>
+                    </div>
+                    <!-- Footwear -->
+                    <div class="p-6 rounded-xl shadow-lg border-b-8 border-accent-orange hover:shadow-xl transition">
+                        <i class="fas fa-shoe-prints text-5xl text-accent-orange mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-3">Badminton Footwear</h3>
+                        <p class="text-gray-700">Invest in non-marking shoes with **lateral support**. Running shoes offer no ankle protection needed for rapid, side-to-side court movement.</p>
                     </div>
                 </div>
             </div>
-            <a href="#" class="btn-primary">View All Mentors <i class="fas fa-arrow-right"></i></a>
         </section>
+
+        <!-- 5. Match Analysis Section -->
+        <section id="analysis" class="py-20 md:py-28 bg-bg-light">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="text-4xl font-bold text-secondary-blue mb-12 text-center border-b-4 border-accent-orange inline-block pb-1">
+                    <i class="fas fa-chart-line mr-3"></i> How to Analyze the Match
+                </h2>
+                <div class="grid lg:grid-cols-2 gap-10">
+                    <!-- Singles Tactics -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg border-l-4 border-primary-red">
+                        <h3 class="text-2xl font-bold text-primary-red mb-4">Singles Strategy: The T-Control</h3>
+                        <p class="text-gray-700 mb-4">
+                            In singles, your main goal is to force your opponent to **move long distances** and keep them guessing.
+                        </p>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li>Target the corners to maximize their movement.</li>
+                            <li>Always return to the **'T'** (the center intersection) after every shot.</li>
+                            <li>Use the **Clear** to reset the rally when you're under pressure.</li>
+                        </ul>
+                    </div>
+                    <!-- Doubles Tactics -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg border-l-4 border-secondary-blue">
+                        <h3 class="text-2xl font-bold text-secondary-blue mb-4">Doubles Strategy: Attack/Defense</h3>
+                        <p class="text-gray-700 mb-4">
+                            Doubles is about formation and positioning. The moment you hit a good downward shot, your team should switch to the **Attack Formation**.
+                        </p>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li>**Attack:** One player at the net, one at the mid-court (front/back).</li>
+                            <li>**Defense:** Both players side-by-side (side-by-side) to cover the width.</li>
+                            <li>Communicate constantly!</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6 & 7. Community & Pro Files (Combined Footer Content) -->
+        <section id="community-profiles" class="py-20 md:py-28 bg-primary-red text-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- Community -->
+                    <div>
+                        <h2 id="community" class="text-4xl font-bold mb-6 border-b-2 border-white inline-block pb-1">
+                            <i class="fas fa-users mr-3"></i> Join the Community
+                        </h2>
+                        <p class="text-lg mb-4 font-light">
+                            Connect with local players, ask questions, and find partners for practice sessions or local games. Badminton is better with friends!
+                        </p>
+                        <a href="#" class="inline-block px-8 py-3 font-bold bg-white text-primary-red rounded-full hover:bg-gray-100 transition duration-300">
+                            Find Local Groups <i class="fas fa-location-arrow ml-2"></i>
+                        </a>
+                    </div>
+                    <!-- Pro Files -->
+                    <div>
+                        <h2 id="profiles" class="text-4xl font-bold mb-6 border-b-2 border-white inline-block pb-1">
+                            <i class="fas fa-medal mr-3"></i> Pro Player Profiles
+                        </h2>
+                        <p class="text-lg mb-4 font-light">
+                            Get inspired by the legends! View detailed training routines, preferred equipment, and tactical insights from the world's best.
+                        </p>
+                        <a href="#" class="inline-block px-8 py-3 font-bold bg-secondary-blue text-white rounded-full hover:bg-blue-700 transition duration-300">
+                            Explore Player Bios <i class="fas fa-user-circle ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
-    <footer>
-        <p>&copy; 2024 The Shuttle Hub. Master Your Game Today.</p>
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-10">
+        <div class="max-w-7xl mx-auto px-6 text-center text-sm">
+            &copy; 2024 The Shuttle Start. All rights reserved. | Built for Beginners.
+        </div>
     </footer>
 
 </body>
