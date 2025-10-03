@@ -1,12 +1,12 @@
 /* Color Palette & Variables */
 :root {
-    --color-blue: #007bff; /* Primary Blue (Trust, Energy) */
-    --color-green: #28a745; /* Action Green (Speed, Success) */
-    --color-dark: #212529; /* Deep Dark for text */
-    --color-light-grey: #f8f9fa; /* Light Background */
-    --color-shadow: rgba(0, 0, 0, 0.1);
-    --color-shadow-hover: rgba(0, 0, 0, 0.2);
-    --border-radius: 12px; /* Slightly larger radius for a modern feel */
+    --color-blue: #007bff; /* Primary Blue */
+    --color-green: #28a745; /* Action Green */
+    --color-dark: #212529;
+    --color-light-grey: #f0f3f6; /* Lighter background for depth contrast */
+    --color-shadow-light: rgba(255, 255, 255, 0.7);
+    --color-shadow-dark: rgba(0, 0, 0, 0.15);
+    --border-radius: 18px; /* Larger radius for a softer, modern look */
 }
 
 /* Base Styles */
@@ -20,17 +20,17 @@ body {
     font-family: 'Poppins', sans-serif;
     line-height: 1.6;
     color: var(--color-dark);
-    background-color: white;
+    background-color: var(--color-light-grey); /* Lighter background */
 }
 
 a {
     text-decoration: none;
     color: var(--color-blue);
-    transition: color 0.3s;
+    transition: all 0.3s ease;
 }
 
 h1, h2, h3 {
-    font-family: 'Roboto Slab', serif; /* Stronger headings */
+    font-family: 'Roboto Slab', serif;
     color: var(--color-dark);
 }
 
@@ -38,253 +38,243 @@ main {
     padding-top: 70px;
 }
 
-/* --- Utility Buttons --- */
+/* --- Utility Buttons (Refined Shadows and Lift) --- */
 .btn-primary, .btn-secondary, .btn-card, .btn-primary-outline {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 14px 30px; /* Bigger buttons */
+    gap: 10px;
+    padding: 15px 35px;
     border-radius: 50px;
     font-weight: 600;
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smoother transition */
-    text-align: center;
-    border: 2px solid transparent;
-    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     text-transform: uppercase;
     font-size: 0.9em;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.7px;
+    box-shadow: 3px 3px 8px var(--color-shadow-dark); /* Default subtle shadow */
 }
 
 .btn-primary {
     background-color: var(--color-blue);
     color: white;
-    border-color: var(--color-blue);
-    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4); /* Shadow for pop */
 }
 
 .btn-primary:hover {
     background-color: #0056b3;
-    transform: translateY(-3px); /* Lift higher */
-    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.6);
+    transform: translateY(-4px); /* Increased lift */
+    box-shadow: 6px 6px 15px rgba(0, 123, 255, 0.6);
 }
 
 .btn-secondary {
     background-color: var(--color-green);
-    color: white; /* Changed text color to white for better contrast */
-    border-color: var(--color-green);
-    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.4);
+    color: white;
 }
 
 .btn-secondary:hover {
     background-color: #1e7e34;
-    transform: translateY(-3px);
-    box-shadow: 0 6px 15px rgba(40, 167, 69, 0.6);
+    transform: translateY(-4px);
+    box-shadow: 6px 6px 15px rgba(40, 167, 69, 0.6);
 }
 
 .btn-primary-outline {
     background-color: transparent;
-    border-color: var(--color-blue);
+    border: 2px solid var(--color-blue);
     color: var(--color-blue);
+    box-shadow: none; /* No shadow for outline */
 }
 
 .btn-primary-outline:hover {
     background-color: var(--color-blue);
     color: white;
-    transform: none; /* No lift for outline button on hover */
+    transform: none;
     box-shadow: none;
 }
 
 .btn-card {
-    background-color: var(--color-light-grey);
-    color: var(--color-dark);
-    padding: 10px 15px;
-    font-size: 0.85em;
-    border-radius: 50px; /* Match hero buttons */
-    transition: background-color 0.3s;
-}
-
-.btn-card:hover {
     background-color: var(--color-blue);
     color: white;
+    padding: 12px 20px;
+    font-size: 0.8em;
+    border-radius: 50px;
+    box-shadow: none;
+}
+.btn-card:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
 }
 
 
 /* --- Header & Navigation --- */
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 5%;
-    background-color: white;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* More noticeable shadow */
-    position: fixed;
-    width: 100%;
-    top: 0;
-    z-index: 100;
-}
-
-.logo {
-    font-size: 1.8em;
-    font-weight: 700;
-    color: var(--color-blue);
-    letter-spacing: -0.5px;
-}
-
-nav a {
-    margin-left: 25px;
-    font-weight: 600;
-    color: var(--color-dark);
-    opacity: 0.8;
-}
-
-nav a:hover {
-    color: var(--color-blue);
-    opacity: 1;
+    /* Use backdrop filter for a 'glass' effect over scrolling content */
+    backdrop-filter: blur(8px);
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
 /* --- Hero Section --- */
 .hero {
-    /* Updated image reference */
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('badminton-hero-bg.jpg') no-repeat center center/cover;
-    background-attachment: fixed; /* Parallax effect */
-    padding: 180px 5%; /* Increased vertical padding */
-    text-align: center;
-    min-height: 600px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background-attachment: fixed;
+    /* Use a subtle gradient overlay to make text pop more */
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url('badminton-hero-bg.jpg') no-repeat center center/cover;
+    padding: 180px 5%;
+    min-height: 650px; /* Taller hero */
 }
 
 .hero h1 {
-    font-size: 4em;
+    font-size: 4.5em; /* Larger title */
     color: white;
-    text-shadow: 0 0 15px rgba(0, 0, 0, 0.8), 0 0 10px var(--color-blue); /* Glowing text effect */
-    margin-bottom: 20px;
-    letter-spacing: 1px;
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.9), 0 0 10px var(--color-blue);
 }
 
 .hero p {
-    font-size: 1.4em;
-    margin-bottom: 50px;
-    font-weight: 300;
-    color: #E0E0E0;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
+    font-size: 1.5em;
+    margin-bottom: 60px;
+    color: #F0F0F0;
 }
 
-/* --- Value Proposition Section --- */
+/* --- Value Proposition Section (CSS Grid Layout) --- */
 .value-prop {
-    padding: 80px 5%;
+    padding: 100px 5%; /* More vertical padding */
+    background-color: white; /* Contrast with the light grey body */
     text-align: center;
-    background-color: var(--color-light-grey);
-    border-bottom: 4px solid var(--color-blue);
+    border-bottom: 6px solid var(--color-green); /* Stronger divider */
+}
+
+.value-prop h2 {
+    font-size: 2.5em;
+    margin-bottom: 60px;
+}
+
+.prop-container {
+    /* Implement CSS Grid for cleaner structure */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 .prop-card {
+    /* Neumorphism/Soft Shadow Look */
+    background-color: var(--color-light-grey);
+    padding: 40px;
     border-radius: var(--border-radius);
-    box-shadow: 0 6px 18px var(--color-shadow);
-    background: linear-gradient(to bottom right, white 90%, var(--color-blue) 100%); /* Subtle gradient */
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    
+    /* Complex box shadow for depth */
+    box-shadow: 
+        -5px -5px 15px var(--color-shadow-light), 
+        5px 5px 15px var(--color-shadow-dark);
+    text-align: left;
 }
 
 .prop-card:hover {
-    transform: translateY(-8px); /* Lift higher on hover */
-    box-shadow: 0 12px 25px var(--color-shadow-hover);
+    transform: scale(1.03); /* Scale slightly on hover */
+    /* Inverted shadow on hover to simulate pressing down */
+    box-shadow: 
+        inset 3px 3px 8px var(--color-shadow-dark), 
+        inset -3px -3px 8px var(--color-shadow-light);
 }
 
 .icon-large {
-    font-size: 2.8em;
-    color: var(--color-green);
-    margin-bottom: 15px;
+    font-size: 3.5em; /* Larger icons */
+    color: var(--color-blue); /* Use blue for icons */
+    margin-bottom: 20px;
+    display: block;
 }
 
-/* --- Featured Experts Section --- */
+.prop-card h3 {
+    font-size: 1.5em;
+}
+
+/* --- Featured Experts Section (Flexbox Layout) --- */
 .featured-experts {
-    padding: 80px 5%;
+    padding: 100px 5%;
     text-align: center;
+    background-color: var(--color-light-grey);
+}
+
+.featured-experts h2 {
+    font-size: 2.5em;
+    margin-bottom: 60px;
+}
+
+.mentor-list {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
 }
 
 .mentor-card {
+    width: 350px; /* Slightly wider cards */
+    background-color: white;
     border-radius: var(--border-radius);
-    box-shadow: 0 4px 15px var(--color-shadow);
-    /* Subtle border highlight */
-    border: 1px solid #E0E0E0;
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
 .mentor-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 25px var(--color-shadow-hover);
+    transform: translateY(-10px); /* Significant lift */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
 }
 
 .mentor-photo {
     width: 100%;
-    height: 250px; /* Slightly taller photo */
+    height: 280px; /* Taller photo for impact */
     object-fit: cover;
     display: block;
-    border-top-left-radius: var(--border-radius);
-    border-top-right-radius: var(--border-radius);
 }
 
-/* Specific image mapping (Note: you must change the src in the HTML too) */
-.mentor-list :nth-child(1) .mentor-photo {
-    /* Example for Sarah Chen */
-    content: url('sarah-chen-mentor.jpg');
-}
-
-.mentor-list :nth-child(2) .mentor-photo {
-    /* Example for Mark Johnson */
-    content: url('mark-johnson-mentor.jpg');
-}
-
-.mentor-info h3 {
-    color: var(--color-blue);
-    font-size: 1.4em;
-}
-
-.rating {
-    color: #FFC300; /* Darker Gold for visibility */
-    font-weight: 700;
-}
-
-
-/* --- Footer --- */
-footer {
-    text-align: center;
-    padding: 35px;
-    background-color: var(--color-dark);
-    color: white;
-    font-size: 0.9em;
+.mentor-info {
+    padding: 25px;
+    /* Use a border highlight to connect to the brand */
     border-top: 5px solid var(--color-green);
 }
 
-/* --- Responsive Adjustments (Kept for completeness) --- */
-@media (max-width: 992px) {
+.mentor-info h3 {
+    font-size: 1.6em;
+    color: var(--color-blue);
+    margin-bottom: 5px;
+}
+
+.rating {
+    color: #FFC300;
+    font-size: 1.1em;
+    margin-bottom: 20px;
+    padding-top: 5px;
+}
+
+/* --- Footer --- */
+footer {
+    padding: 40px;
+    background-color: var(--color-dark);
+    color: white;
+    font-size: 1em;
+    border-top: 5px solid var(--color-green);
+}
+
+/* --- Responsive Adjustments (Simplified) --- */
+@media (max-width: 768px) {
+    .hero {
+        min-height: 500px;
+    }
     .hero h1 {
         font-size: 3em;
     }
-}
-@media (max-width: 768px) {
-    header {
-        flex-direction: column;
-        padding-bottom: 10px;
-    }
-    nav a:not(.btn-secondary) {
-        display: none;
-    }
-    .hero {
-        padding: 100px 5%;
-    }
-    .hero h1 {
-        font-size: 2.5em;
-    }
-    .hero-cta a {
-        width: 90%;
-    }
-    .prop-container {
+    .hero-cta {
         flex-direction: column;
         align-items: center;
     }
-    .prop-card {
+    .btn-primary, .btn-primary-outline {
+        width: 90%;
+        margin-bottom: 10px;
+    }
+    .prop-card, .mentor-card {
         max-width: 90%;
+        margin: 0 auto;
     }
 }
