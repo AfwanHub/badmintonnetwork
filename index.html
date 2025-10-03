@@ -1,0 +1,43 @@
+<!doctype html>
+</ol>
+</div>
+</section>
+
+
+<section id="resources" class="content-section">
+<div class="container">
+<h3>Resources</h3>
+<p>Helpful links and videos (replace with real links):</p>
+<ul>
+<li><a href="#">Official Badminton Rules (BWF)</a></li>
+<li><a href="#">Beginner footwork routines</a></li>
+<li><a href="#">Shot technique videos</a></li>
+</ul>
+</div>
+</section>
+
+
+</main>
+
+
+<footer class="site-footer">
+<div class="container footer-inner">
+<p>© <span id="year"></span> Badminton Basics — Learn. Practice. Play.</p>
+<small>Built with ❤️ for players.</small>
+</div>
+</footer>
+
+
+<script>
+// Small JS for year & mobile nav toggling
+document.getElementById('year').textContent = new Date().getFullYear();
+const mobileBtn = document.querySelector('.mobile-menu-btn');
+const nav = document.querySelector('.main-nav');
+mobileBtn.addEventListener('click', () => {
+const expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+mobileBtn.setAttribute('aria-expanded', String(!expanded));
+nav.classList.toggle('open');
+});
+</script>
+</body>
+</html>
