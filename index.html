@@ -1,18 +1,14 @@
-<!doctype html>
-</ol>
+<!-- ===== index.html ===== -->
+
+
+<h4>Image Gallery</h4>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1526403224740-5c5ae39d0e4c?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=b1f0d0a2e3f4a5b6c7d8e9f0a1b2c3d4" alt="Gallery 1"/>
+<img src="https://images.unsplash.com/photo-1534367618495-09a4f6c6b2e5?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=650f9b5e4a2b6f3d0c9a1a1b2f5e3e9c" alt="Gallery 2"/>
+<img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=3b2a1c4d5e6f7a8b9c0d1e2f3a4b5c6d" alt="Gallery 3"/>
 </div>
-</section>
 
 
-<section id="resources" class="content-section">
-<div class="container">
-<h3>Resources</h3>
-<p>Helpful links and videos (replace with real links):</p>
-<ul>
-<li><a href="#">Official Badminton Rules (BWF)</a></li>
-<li><a href="#">Beginner footwork routines</a></li>
-<li><a href="#">Shot technique videos</a></li>
-</ul>
 </div>
 </section>
 
@@ -29,7 +25,7 @@
 
 
 <script>
-// Small JS for year & mobile nav toggling
+// Year & mobile nav toggling
 document.getElementById('year').textContent = new Date().getFullYear();
 const mobileBtn = document.querySelector('.mobile-menu-btn');
 const nav = document.querySelector('.main-nav');
@@ -38,6 +34,87 @@ const expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
 mobileBtn.setAttribute('aria-expanded', String(!expanded));
 nav.classList.toggle('open');
 });
+
+
+// Chart.js example: shot distribution
+const ctx = document.getElementById('playChart').getContext('2d');
+const playChart = new Chart(ctx, {
+type: 'doughnut',
+data: {
+labels: ['Clear', 'Drop', 'Smash', 'Drive'],
+datasets: [{
+label: 'Shots',
+data: [35, 20, 30, 15],
+// Chart.js default colors will be used
+}]
+},
+options: {
+plugins: {
+legend: {position: 'bottom'}
+}
+}
+});
 </script>
 </body>
 </html>
+
+<!-- ===== index.html ===== -->
+
+
+<h4>Image Gallery</h4>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1526403224740-5c5ae39d0e4c?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=b1f0d0a2e3f4a5b6c7d8e9f0a1b2c3d4" alt="Gallery 1"/>
+<img src="https://images.unsplash.com/photo-1534367618495-09a4f6c6b2e5?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=650f9b5e4a2b6f3d0c9a1a1b2f5e3e9c" alt="Gallery 2"/>
+<img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=3b2a1c4d5e6f7a8b9c0d1e2f3a4b5c6d" alt="Gallery 3"/>
+</div>
+
+
+</div>
+</section>
+
+
+</main>
+
+
+<footer class="site-footer">
+<div class="container footer-inner">
+<p>© <span id="year"></span> Badminton Basics — Learn. Practice. Play.</p>
+<small>Built with ❤️ for players.</small>
+</div>
+</footer>
+
+
+<script>
+// Year & mobile nav toggling
+document.getElementById('year').textContent = new Date().getFullYear();
+const mobileBtn = document.querySelector('.mobile-menu-btn');
+const nav = document.querySelector('.main-nav');
+mobileBtn.addEventListener('click', () => {
+const expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+mobileBtn.setAttribute('aria-expanded', String(!expanded));
+nav.classList.toggle('open');
+});
+
+
+// Chart.js example: shot distribution
+const ctx = document.getElementById('playChart').getContext('2d');
+const playChart = new Chart(ctx, {
+type: 'doughnut',
+data: {
+labels: ['Clear', 'Drop', 'Smash', 'Drive'],
+datasets: [{
+label: 'Shots',
+data: [35, 20, 30, 15],
+// Chart.js default colors will be used
+}]
+},
+options: {
+plugins: {
+legend: {position: 'bottom'}
+}
+}
+});
+</script>
+</body>
+</html>
+
