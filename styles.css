@@ -1,12 +1,12 @@
 /* Color Palette & Variables */
 :root {
-    --color-blue: #007bff; /* Primary Blue */
-    --color-green: #28a745; /* Lime/Success Green */
+    --color-blue: #007bff; /* Primary Blue (Trust, Energy) */
+    --color-green: #28a745; /* Action Green (Speed, Success) */
     --color-dark: #212529; /* Deep Dark for text */
     --color-light-grey: #f8f9fa; /* Light Background */
     --color-shadow: rgba(0, 0, 0, 0.1);
-    --color-shadow-hover: rgba(0, 0, 0, 0.15);
-    --border-radius: 8px;
+    --color-shadow-hover: rgba(0, 0, 0, 0.2);
+    --border-radius: 12px; /* Slightly larger radius for a modern feel */
 }
 
 /* Base Styles */
@@ -30,52 +30,55 @@ a {
 }
 
 h1, h2, h3 {
-    font-family: 'Roboto Slab', serif;
+    font-family: 'Roboto Slab', serif; /* Stronger headings */
     color: var(--color-dark);
 }
 
 main {
-    padding-top: 70px; /* Space for the fixed header */
+    padding-top: 70px;
 }
 
 /* --- Utility Buttons --- */
 .btn-primary, .btn-secondary, .btn-card, .btn-primary-outline {
-    display: inline-flex; /* Use flex for icon alignment */
+    display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 12px 25px;
-    border-radius: 50px; /* Pill shape for modern look */
+    padding: 14px 30px; /* Bigger buttons */
+    border-radius: 50px;
     font-weight: 600;
-    transition: all 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smoother transition */
     text-align: center;
     border: 2px solid transparent;
     cursor: pointer;
     text-transform: uppercase;
     font-size: 0.9em;
+    letter-spacing: 0.5px;
 }
 
 .btn-primary {
     background-color: var(--color-blue);
     color: white;
     border-color: var(--color-blue);
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4); /* Shadow for pop */
 }
 
 .btn-primary:hover {
     background-color: #0056b3;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+    transform: translateY(-3px); /* Lift higher */
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.6);
 }
 
 .btn-secondary {
     background-color: var(--color-green);
-    color: white;
+    color: white; /* Changed text color to white for better contrast */
     border-color: var(--color-green);
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.4);
 }
 
 .btn-secondary:hover {
     background-color: #1e7e34;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(40, 167, 69, 0.6);
 }
 
 .btn-primary-outline {
@@ -87,14 +90,22 @@ main {
 .btn-primary-outline:hover {
     background-color: var(--color-blue);
     color: white;
+    transform: none; /* No lift for outline button on hover */
+    box-shadow: none;
 }
 
 .btn-card {
     background-color: var(--color-light-grey);
     color: var(--color-dark);
     padding: 10px 15px;
-    font-size: 0.8em;
-    border-radius: 5px;
+    font-size: 0.85em;
+    border-radius: 50px; /* Match hero buttons */
+    transition: background-color 0.3s;
+}
+
+.btn-card:hover {
+    background-color: var(--color-blue);
+    color: white;
 }
 
 
@@ -105,7 +116,7 @@ header {
     align-items: center;
     padding: 15px 5%;
     background-color: white;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Softer shadow */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* More noticeable shadow */
     position: fixed;
     width: 100%;
     top: 0;
@@ -116,51 +127,50 @@ header {
     font-size: 1.8em;
     font-weight: 700;
     color: var(--color-blue);
+    letter-spacing: -0.5px;
 }
 
 nav a {
     margin-left: 25px;
     font-weight: 600;
     color: var(--color-dark);
+    opacity: 0.8;
 }
 
 nav a:hover {
     color: var(--color-blue);
+    opacity: 1;
 }
 
 /* --- Hero Section --- */
 .hero {
-    /* Using a linear gradient overlay for better text readability */
-    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('placeholder-badminton-hero.jpg') no-repeat center center/cover;
-    background-size: cover;
-    padding: 150px 5%;
+    /* Updated image reference */
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('badminton-hero-bg.jpg') no-repeat center center/cover;
+    background-attachment: fixed; /* Parallax effect */
+    padding: 180px 5%; /* Increased vertical padding */
     text-align: center;
-    min-height: 550px;
+    min-height: 600px;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.hero-content {
-    max-width: 900px;
-    color: white;
-}
-
 .hero h1 {
-    font-size: 3.5em;
-    color: white; /* White text on dark background */
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-    margin-bottom: 15px;
+    font-size: 4em;
+    color: white;
+    text-shadow: 0 0 15px rgba(0, 0, 0, 0.8), 0 0 10px var(--color-blue); /* Glowing text effect */
+    margin-bottom: 20px;
+    letter-spacing: 1px;
 }
 
 .hero p {
-    font-size: 1.3em;
-    margin-bottom: 40px;
+    font-size: 1.4em;
+    margin-bottom: 50px;
     font-weight: 300;
-}
-
-.hero-cta a {
-    margin: 10px;
+    color: #E0E0E0;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 /* --- Value Proposition Section --- */
@@ -168,46 +178,25 @@ nav a:hover {
     padding: 80px 5%;
     text-align: center;
     background-color: var(--color-light-grey);
-}
-
-.value-prop h2 {
-    margin-bottom: 50px;
-    font-size: 2em;
-}
-
-.prop-container {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
+    border-bottom: 4px solid var(--color-blue);
 }
 
 .prop-card {
-    background-color: white;
-    padding: 40px 30px;
     border-radius: var(--border-radius);
-    box-shadow: 0 4px 15px var(--color-shadow);
-    flex: 1;
-    max-width: 320px;
-    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 6px 18px var(--color-shadow);
+    background: linear-gradient(to bottom right, white 90%, var(--color-blue) 100%); /* Subtle gradient */
 }
 
 .prop-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px var(--color-shadow-hover);
+    transform: translateY(-8px); /* Lift higher on hover */
+    box-shadow: 0 12px 25px var(--color-shadow-hover);
 }
 
 .icon-large {
-    font-size: 2.5em;
+    font-size: 2.8em;
     color: var(--color-green);
     margin-bottom: 15px;
 }
-
-.prop-card h3 {
-    color: var(--color-dark);
-    margin-bottom: 10px;
-    font-size: 1.3em;
-}
-
 
 /* --- Featured Experts Section --- */
 .featured-experts {
@@ -215,26 +204,11 @@ nav a:hover {
     text-align: center;
 }
 
-.featured-experts h2 {
-    margin-bottom: 50px;
-}
-
-.mentor-list {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    margin-bottom: 50px;
-    flex-wrap: wrap;
-}
-
 .mentor-card {
-    width: 320px;
-    background-color: white;
     border-radius: var(--border-radius);
     box-shadow: 0 4px 15px var(--color-shadow);
-    overflow: hidden;
-    text-align: left;
-    transition: transform 0.3s;
+    /* Subtle border highlight */
+    border: 1px solid #E0E0E0;
 }
 
 .mentor-card:hover {
@@ -244,80 +218,66 @@ nav a:hover {
 
 .mentor-photo {
     width: 100%;
-    height: 220px;
+    height: 250px; /* Slightly taller photo */
     object-fit: cover;
     display: block;
+    border-top-left-radius: var(--border-radius);
+    border-top-right-radius: var(--border-radius);
 }
 
-.mentor-info {
-    padding: 20px;
+/* Specific image mapping (Note: you must change the src in the HTML too) */
+.mentor-list :nth-child(1) .mentor-photo {
+    /* Example for Sarah Chen */
+    content: url('sarah-chen-mentor.jpg');
+}
+
+.mentor-list :nth-child(2) .mentor-photo {
+    /* Example for Mark Johnson */
+    content: url('mark-johnson-mentor.jpg');
 }
 
 .mentor-info h3 {
-    margin-bottom: 5px;
     color: var(--color-blue);
-}
-
-.location, .focus {
-    color: #6c757d; /* Muted text */
-    font-size: 0.9em;
-    margin-bottom: 8px;
+    font-size: 1.4em;
 }
 
 .rating {
-    color: gold;
+    color: #FFC300; /* Darker Gold for visibility */
     font-weight: 700;
-    margin-bottom: 15px;
 }
 
-.rating i {
-    margin-right: 5px;
-}
-
-.mentor-info .btn-card {
-    display: block;
-    width: 100%;
-    text-align: center;
-    margin-top: 10px;
-}
 
 /* --- Footer --- */
 footer {
     text-align: center;
-    padding: 30px;
+    padding: 35px;
     background-color: var(--color-dark);
     color: white;
     font-size: 0.9em;
+    border-top: 5px solid var(--color-green);
 }
 
-/* --- Responsive Adjustments --- */
+/* --- Responsive Adjustments (Kept for completeness) --- */
 @media (max-width: 992px) {
-    .prop-container {
-        gap: 20px;
+    .hero h1 {
+        font-size: 3em;
     }
 }
-
 @media (max-width: 768px) {
     header {
         flex-direction: column;
         padding-bottom: 10px;
     }
-    nav {
-        margin-top: 10px;
-    }
     nav a:not(.btn-secondary) {
-        display: none; /* Hide main links on small screens for cleaner header */
+        display: none;
+    }
+    .hero {
+        padding: 100px 5%;
     }
     .hero h1 {
         font-size: 2.5em;
     }
-    .hero-cta {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
     .hero-cta a {
-        margin: 8px 0;
         width: 90%;
     }
     .prop-container {
@@ -326,9 +286,5 @@ footer {
     }
     .prop-card {
         max-width: 90%;
-        margin-bottom: 20px;
-    }
-    .mentor-list {
-        gap: 20px;
     }
 }
