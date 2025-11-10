@@ -1,63 +1,472 @@
+<!--
+Files included in this document:
+1) index.html   -> main HTML file (enhanced with branded PDF generation: logo, table, embedded progress chart image, and support for attaching downloadable asset links)
+2) styles.css   -> external stylesheet
+
+Notes:
+- PDF generation now creates a branded, styled training plan PDF using jsPDF. It adds a header logo (fetched from an image URL), a generated progress donut chart embedded as an image, a structured 12-week table with drill focus, and an attachments section showing downloadable asset links (these are example links — replace with your hosted files).
+- The PDF generator fetches an external logo image and converts it to DataURL before inserting into the PDF. If the logo fetch fails (CORS), the PDF will still be generated without the logo.
+- For production, host images and downloadable assets on your CDN/server and replace the placeholder URLs.
+-->
+
+<!-- ===== index.html ===== -->
 <!doctype html>
-doc.setTextColor(10); doc.text(String(w), 48, startY + 13); doc.text(focus, 100, startY + 13); doc.text(drills, 260, startY + 13);
-startY += rowH;
-}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Badminton Shop — Gear & Training</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Shop badminton rackets, shuttlecocks, grips, apparel and downloadable training guides. Secure checkout demo included.">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- jsPDF for client-side PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">🏸 Badminton Basics — Shop</h1>
+      <nav class="main-nav" aria-label="Main Navigation">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#shots">Shots</a>
+        <a href="#drills">Drills</a>
+        <a href="#resources">Resources</a>
+      </nav>
+      <div class="cart-btn-wrap">
+        <button id="open-cart" class="btn-cart" aria-label="Open cart">Cart (<span id="cart-count">0</span>)</button>
+      </div>
+    </div>
+  </header>
 
+  <main>
+    <!-- Hero / intro -->
+    <section id="home" class="hero small-hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h2>Shop Gear & Training Plans</h2>
+          <p>Rackets, shuttlecocks, grips, apparel and downloadable training guides. Checkout demo included.</p>
+        </div>
+        <div class="hero-card small">
+          <img src="https://images.unsplash.com/photo-1542652734-9f9d2a3fde59?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1c2f6b0db3f3dd0a8b6a1f8b6f4b8c9f" alt="Badminton action"/>
+        </div>
+      </div>
+    </section>
 
-// attachments / assets (example links) — in PDF we list them as text
-if(startY > 660){ doc.addPage(); startY = 40; }
-doc.setFontSize(11); doc.text('Attachments & Resources', 40, startY + 18);
-doc.setFontSize(10); doc.setTextColor(30);
-const assets = [
-{label:'Warmup video', url:'https://example.com/assets/warmup.mp4'},
-{label:'Drill PDF sheet', url:'https://example.com/assets/drill_sheet.pdf'}
-];
-let ay = startY + 36;
-assets.forEach(a => { doc.text(`• ${a.label}: ${a.url}`, 48, ay); ay += 14; });
+    <!-- Product Directory -->
+    <section id="shop" class="content-section">
+      <div class="container">
+        <div class="section-head">
+          <h3>Product Directory</h3>
+          <div class="filter-row">
+            <label>Category:
+              <select id="filter-category">
+                <option value="all">All</option>
+                <option value="racket">Rackets</option>
+                <option value="shuttle">Shuttlecocks</option>
+                <option value="accessory">Accessories</option>
+                <option value="plan">Training Plans</option>
+              </select>
+            </label>
+            <input id="search" placeholder="Search products..." />
+          </div>
+        </div>
 
+        <div id="products-grid" class="products-grid">
+          <!-- Products populated by JS -->
+        </div>
+      </div>
+    </section>
 
-// final note
-doc.setFontSize(9); doc.setTextColor(120); doc.text(sample ? 'Sample PDF — buy the full plan to unlock all content.' : 'Thank you for your purchase! Good luck and train smart.', 40, ay + 20);
+    <!-- Checkout / Info -->
+    <section id="checkout-info" class="content-section small">
+      <div class="container two-col">
+        <div>
+          <h3>Secure Checkout</h3>
+          <p class="text-muted">This demo includes a client-side cart and mock checkout flow. For real payments, integrate a payment provider (Stripe, PayPal, Razorpay, etc.) — see the JS comments in this document.</p>
+        </div>
+        <aside class="card-stats">
+          <h4>Cart Summary</h4>
+          <div id="cart-summary">No items yet.</div>
+        </aside>
+      </div>
+    </section>
 
+  </main>
 
-// Save
-const filename = (product.title.replace(/[^a-z0-9]/gi,'_') + (sample ? '_sample.pdf' : '.pdf'));
-doc.save(filename);
-}
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="modal" aria-hidden="true">
+    <div class="modal-inner">
+      <button id="close-product" class="modal-close">✕</button>
+      <div id="product-detail"></div>
+    </div>
+  </div>
 
+  <!-- Cart Drawer -->
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-head">
+      <h4>Your Cart</h4>
+      <button id="close-cart" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="totals">
+        <div>Subtotal: <strong id="cart-subtotal">₹0</strong></div>
+        <div>Shipping: <strong id="cart-shipping">₹50</strong></div>
+        <div>Tax: <strong id="cart-tax">₹0</strong></div>
+        <div class="grand">Total: <strong id="cart-total">₹0</strong></div>
+      </div>
+      <div class="cart-actions">
+        <button id="clear-cart" class="btn-ghost">Clear</button>
+        <button id="checkout" class="btn-primary">Checkout</button>
+      </div>
+    </div>
+  </aside>
 
-function handlePlanDownload(productId){
-const p = PRODUCTS.find(x=>x.id===productId);
-if(!p) return;
-if(hasPurchasedProduct(productId)){
-// generate full PDF (branded)
-generateTrainingPlanPDF(p, false);
-} else {
-if(confirm('This is a paid training plan. Would you like to purchase it now?')){
-addToCart(productId); openCheckout();
-}
-}
-}
+  <!-- Checkout Modal (Mock) -->
+  <div id="checkout-modal" class="modal" aria-hidden="true">
+    <div class="modal-inner">
+      <h3>Checkout — Mock Payment</h3>
+      <p>Enter details to simulate a purchase. This is a demo — no real payment is processed.</p>
+      <form id="checkout-form">
+        <label>Full name<input name="name" required /></label>
+        <label>Email<input name="email" type="email" required /></label>
+        <label>Address<input name="address" required /></label>
+        <div class="modal-actions">
+          <button type="button" id="cancel-checkout" class="btn-ghost">Cancel</button>
+          <button type="submit" class="btn-primary">Pay now</button>
+        </div>
+      </form>
+      <div id="checkout-result" class="checkout-result"></div>
+    </div>
+  </div>
 
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Badminton Basics — Shop</p>
+      <small>Demo checkout — replace with your payment provider for production.</small>
+    </div>
+  </footer>
 
-// ---------- Small helpers ----------
-function debounce(fn, wait){ let t; return function(...a){ clearTimeout(t); t=setTimeout(()=>fn.apply(this,a), wait); } }
+  <script>
+    // ---------- Sample product data ----------
+    const PRODUCTS = [
+      {id:'r1',title:'AeroStrike Pro Racket',category:'racket',price:6499,desc:'Lightweight carbon frame for aggressive smashes.',img:'https://images.unsplash.com/photo-1526403224740-5c5ae39d0e4c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=b1f0d0a2e3f4a5b6c7d8e9f0a1b2c3d4'},
+      {id:'r2',title:'NightBlade Carbon',category:'racket',price:8999,desc:'High stiffness for precise control and power.',img:'https://images.unsplash.com/photo-1534367618495-09a4f6c6b2e5?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=650f9b5e4a2b6f3d0c9a1a1b2f5e3e9c'},
+      {id:'s1',title:'Pro Shuttlecock (12pc)',category:'shuttle',price:499,desc:'Durable feather shuttlecock, match-grade.',img:'https://images.unsplash.com/photo-1509228627153-2d2d6f9f8b5b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=9f8e7d6c5b4a3d2c1b0a9e8f7d6c5b4a'},
+      {id:'a1',title:'Comfort Grip (3 pcs)',category:'accessory',price:199,desc:'Sweat-absorbent grips for better hold.',img:'https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3b2a1c4d5e6f7a8b9c0d1e2f3a4b5c6d'},
+      {id:'p1',title:'12-Week Training Plan (PDF)',category:'plan',price:799,desc:'Downloadable plan with drills and progress charts.',img:'https://images.unsplash.com/photo-1549921296-3d2bfa3c9f3b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8a37d0b6b9b1c2d3e4f5a6b7c8d9e0f1'}
+    ];
 
+    // ---------- Utilities & Cart Management ----------
+    const toINR = n => '₹' + n.toLocaleString('en-IN');
 
-// year
-document.getElementById('year').textContent = new Date().getFullYear();
+    function getCart(){
+      return JSON.parse(localStorage.getItem('bb_cart')||'{}');
+    }
+    function saveCart(cart){ localStorage.setItem('bb_cart', JSON.stringify(cart)); renderCartCount(); renderCartItems(); renderCartSummary(); }
 
+    function addToCart(productId, qty=1){
+      const cart = getCart();
+      cart[productId] = (cart[productId]||0) + qty;
+      saveCart(cart);
+    }
+    function removeFromCart(productId){const cart=getCart(); delete cart[productId]; saveCart(cart);}
+    function setQty(productId, qty){const cart=getCart(); if(qty<=0){delete cart[productId]} else {cart[productId]=qty} saveCart(cart)}
+    function clearCart(){localStorage.removeItem('bb_cart'); renderCartCount(); renderCartItems(); renderCartSummary();}
 
-// keyboard ESC to close modal/drawer
-document.addEventListener('keydown', e=>{
-if(e.key==='Escape'){
-cartDrawer.classList.remove('open'); cartDrawer.setAttribute('aria-hidden','true');
-checkoutModal.classList.remove('open'); checkoutModal.setAttribute('aria-hidden','true');
-productModal.classList.remove('open'); productModal.setAttribute('aria-hidden','true');
-}
-});
+    // Orders / Purchased products (persisted after checkout success)
+    function getOrders(){ return JSON.parse(localStorage.getItem('bb_orders')||'[]'); }
+    function saveOrder(order){ const orders = getOrders(); orders.push(order); localStorage.setItem('bb_orders', JSON.stringify(orders)); }
+    function hasPurchasedProduct(productId){ return getOrders().some(o => o.items && Object.keys(o.items).includes(productId)); }
 
+    // ---------- Render products ----------
+    const productsGrid = document.getElementById('products-grid');
+    const filterSelect = document.getElementById('filter-category');
+    const searchInput = document.getElementById('search');
 
-</script>
+    function renderProducts(){
+      const filter = filterSelect.value.toLowerCase();
+      const q = searchInput.value.trim().toLowerCase();
+      productsGrid.innerHTML = '';
+      const filtered = PRODUCTS.filter(p=> (filter==='all'||p.category===filter) && (p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)) );
+      if(!filtered.length){ productsGrid.innerHTML = '<p class="text-muted">No products match.</p>'; return }
+      filtered.forEach(p=>{
+        const el = document.createElement('div'); el.className = 'product-card';
+        el.innerHTML = `
+          <img src="${p.img}" alt="${p.title}" />
+          <div class="product-meta">
+            <h4>${p.title}</h4>
+            <p class="muted">${p.desc}</p>
+            <div class="product-bottom">
+              <div class="price">${toINR(p.price)}</div>
+              <div class="actions">
+                <button class="btn-small" data-id="${p.id}" aria-label="Add ${p.title}">Add</button>
+                <button class="btn-ghost" data-id="${p.id}" data-action="details">Details</button>
+              </div>
+            </div>
+          </div>
+        `;
+        productsGrid.appendChild(el);
+      })
+    }
+
+    // ---------- Product details modal ----------
+    const productModal = document.getElementById('product-modal');
+    const productDetail = document.getElementById('product-detail');
+
+    function openProductModal(productId){
+      const p = PRODUCTS.find(x=>x.id===productId); if(!p) return;
+      const purchased = hasPurchasedProduct(productId);
+      productDetail.innerHTML = `
+        <div class="prod-detail">
+          <img src="${p.img}" alt="${p.title}" />
+          <div class="prod-meta">
+            <h3>${p.title}</h3>
+            <p class="muted">${p.desc}</p>
+            <p class="price">${toINR(p.price)}</p>
+            <div class="prod-actions">
+              <button class="btn-small" data-id="${p.id}" id="pd-add">Add to cart</button>
+              <button class="btn-ghost" data-id="${p.id}" id="pd-buy">Buy now</button>
+            </div>
+            ${p.category==='plan' ? `<div class="plan-download"><button class="btn-primary" id="download-plan" data-id="${p.id}">${purchased ? 'Download plan' : 'Download (requires purchase)'}</button> <a id="download-sample" class="btn-ghost" href="#">Download sample (free)</a></div>` : ''}
+          </div>
+        </div>
+      `;
+      productModal.setAttribute('aria-hidden','false'); productModal.classList.add('open');
+
+      // bind inside modal buttons
+      document.getElementById('pd-add').addEventListener('click', ()=>{ addToCart(p.id); alert('Added to cart'); });
+      document.getElementById('pd-buy').addEventListener('click', ()=>{ addToCart(p.id); openCheckout(); productModal.classList.remove('open'); productModal.setAttribute('aria-hidden','true'); });
+      if(p.category==='plan'){
+        document.getElementById('download-plan').addEventListener('click', ()=>{ handlePlanDownload(p.id); });
+        document.getElementById('download-sample').addEventListener('click', (ev)=>{ ev.preventDefault(); generateTrainingPlanPDF(p, true); });
+      }
+    }
+
+    document.getElementById('close-product').addEventListener('click', ()=>{ productModal.classList.remove('open'); productModal.setAttribute('aria-hidden','true'); });
+
+    // ---------- Cart Drawer UI ----------
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartItemsWrap = document.getElementById('cart-items');
+    const cartCountEl = document.getElementById('cart-count');
+    const cartSubtotalEl = document.getElementById('cart-subtotal');
+    const cartShippingEl = document.getElementById('cart-shipping');
+    const cartTaxEl = document.getElementById('cart-tax');
+    const cartTotalEl = document.getElementById('cart-total');
+
+    function renderCartCount(){
+      const cart = getCart();
+      const count = Object.values(cart).reduce((s,n)=>s+n,0);
+      cartCountEl.textContent = count;
+    }
+    function renderCartItems(){
+      const cart = getCart();
+      if(!Object.keys(cart).length){ cartItemsWrap.innerHTML = '<p class="text-muted">Your cart is empty.</p>'; return }
+      cartItemsWrap.innerHTML = '';
+      for(const id of Object.keys(cart)){
+        const p = PRODUCTS.find(x=>x.id===id); if(!p) continue;
+        const qty = cart[id];
+        const item = document.createElement('div'); item.className='cart-row';
+        item.innerHTML = `
+          <img src="${p.img}" alt="${p.title}" />
+          <div class="meta">
+            <h5>${p.title}</h5>
+            <div class="row">${toINR(p.price)} × <input type="number" min="0" value="${qty}" data-id="${id}" class="qty-input"/></div>
+          </div>
+          <div class="remove"><button class="btn-ghost" data-id="${id}" aria-label="Remove">Remove</button></div>
+        `;
+        cartItemsWrap.appendChild(item);
+      }
+    }
+
+    function renderCartSummary(){
+      const cart = getCart();
+      let subtotal = 0;
+      for(const id of Object.keys(cart)){
+        const p = PRODUCTS.find(x=>x.id===id); if(!p) continue; subtotal += p.price * cart[id];
+      }
+      const shipping = subtotal>0 ? 50 : 0;
+      const tax = Math.round(subtotal * 0.12);
+      const total = subtotal + shipping + tax;
+      cartSubtotalEl.textContent = toINR(subtotal);
+      cartShippingEl.textContent = toINR(shipping);
+      cartTaxEl.textContent = toINR(tax);
+      cartTotalEl.textContent = toINR(total);
+      // small summary area
+      const summary = document.getElementById('cart-summary');
+      if(subtotal===0) summary.innerHTML = '<p class="text-muted">No items yet.</p>';
+      else summary.innerHTML = `<p>${Object.keys(cart).length} item(s) — <strong>${toINR(total)}</strong></p>`;
+    }
+
+    // ---------- Event bindings ----------
+    document.addEventListener('click', e=>{
+      if(e.target.matches('.btn-small')){ addToCart(e.target.dataset.id); }
+      if(e.target.matches('[data-action="details"]')){ openProductModal(e.target.dataset.id); }
+      if(e.target.matches('#open-cart')){ cartDrawer.setAttribute('aria-hidden','false'); cartDrawer.classList.add('open'); }
+      if(e.target.matches('#close-cart')){ cartDrawer.setAttribute('aria-hidden','true'); cartDrawer.classList.remove('open'); }
+      if(e.target.matches('.cart-items .remove button')){ removeFromCart(e.target.dataset.id); }
+      if(e.target.matches('#clear-cart')){ if(confirm('Clear cart?')) clearCart(); }
+      if(e.target.matches('#checkout')){ openCheckout(); }
+    });
+
+    // quantity change
+    document.addEventListener('change', e=>{
+      if(e.target.matches('.qty-input')){ setQty(e.target.dataset.id, parseInt(e.target.value)||0); }
+    });
+
+    // filters
+    filterSelect.addEventListener('change', renderProducts);
+    searchInput.addEventListener('input', debounce(renderProducts, 250));
+
+    // initial render
+    renderProducts(); renderCartCount(); renderCartItems(); renderCartSummary();
+
+    // ---------- Checkout modal (mock) ----------
+    const checkoutModal = document.getElementById('checkout-modal');
+    const checkoutForm = document.getElementById('checkout-form');
+    const checkoutResult = document.getElementById('checkout-result');
+
+    function openCheckout(){
+      const cart = getCart(); if(Object.keys(cart).length===0){ alert('Add items to your cart first.'); return }
+      checkoutModal.setAttribute('aria-hidden','false'); checkoutModal.classList.add('open');
+    }
+    document.getElementById('cancel-checkout').addEventListener('click', ()=>{ checkoutModal.setAttribute('aria-hidden','true'); checkoutModal.classList.remove('open'); });
+
+    checkoutForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      // collect form + cart
+      const form = new FormData(checkoutForm); const details = Object.fromEntries(form.entries());
+      const cart = getCart();
+      // simulate server call
+      checkoutResult.innerHTML = '<p>Processing payment...</p>';
+      setTimeout(()=>{
+        checkoutResult.innerHTML = `<p class="success">Payment successful! Order placed for ${details.name}. A confirmation has been sent to ${details.email}.</p>`;
+        // save order details (simple object)
+        const order = { id: 'order_' + Date.now(), name: details.name, email: details.email, items: cart, total: document.getElementById('cart-total').textContent };
+        saveOrder(order);
+        clearCart();
+        setTimeout(()=>{ checkoutModal.setAttribute('aria-hidden','true'); checkoutModal.classList.remove('open'); checkoutResult.innerHTML=''; checkoutForm.reset(); }, 2200);
+      }, 1200);
+
+      // ---------- STRIPE / PAYMENT PROVIDER (GUIDANCE) ----------
+      // For production payments use a provider like Stripe:
+      // 1) Create a server endpoint (e.g., /create-checkout-session) that receives the cart and creates a Checkout Session using your secret key.
+      // 2) Return the session ID to the client.
+      // 3) On the client call: stripe.redirectToCheckout({ sessionId: 'SESSION_ID' })
+      // See https://stripe.com/docs/payments/checkout for implementation details.
+      // Do NOT put secret keys in client-side code. Use server-side to create sessions and webhooks for fulfilment.
+    });
+
+    // ---------- Branded PDF generation (enhanced) ----------
+    // This function now adds a logo, an embedded chart snapshot, a 12-week table, and an attachments section.
+    async function fetchImageAsDataURL(url){
+      try{
+        const res = await fetch(url); const blob = await res.blob(); return await new Promise((res2)=>{
+          const reader = new FileReader(); reader.onloadend = () => res2(reader.result); reader.readAsDataURL(blob);
+        });
+      }catch(err){ console.warn('Image load failed', err); return null; }
+    }
+
+    async function generateTrainingPlanPDF(product, sample=false){
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+
+      // branding
+      const logoUrl = 'https://images.unsplash.com/photo-1526403224740-5c5ae39d0e4c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=b1f0d0a2e3f4a5b6c7d8e9f0a1b2c3d4';
+      const logoData = await fetchImageAsDataURL(logoUrl);
+      if(logoData){ doc.addImage(logoData, 'JPEG', 40, 28, 80, 48); }
+
+      doc.setFontSize(18); doc.text(product.title, 140, 48);
+      doc.setFontSize(11); doc.text('Author: Badminton Basics', 140, 68);
+      doc.setFontSize(10); doc.text('Generated: ' + (new Date()).toLocaleDateString(), 140, 84);
+
+      // small chart inserted (create chart on hidden canvas)
+      const chartCanvas = document.createElement('canvas'); chartCanvas.width = 300; chartCanvas.height = 140;
+      const cctx = chartCanvas.getContext('2d');
+      new Chart(cctx, {
+        type: 'doughnut',
+        data: { labels:['Clear','Drop','Smash','Drive'], datasets:[{data:[35,20,30,15]}] },
+        options: { plugins:{ legend:{display:false} }, animation:false }
+      });
+      // wait a tick for chart to render
+      await new Promise(r=>setTimeout(r,200));
+      const chartData = chartCanvas.toDataURL('image/png');
+      doc.addImage(chartData, 'PNG', 40, 110, 150, 100);
+      doc.setFontSize(12); doc.text('Shot distribution (sample)', 200, 130);
+
+      // description box
+      doc.setDrawColor(220); doc.setFillColor(245,245,245); doc.setTextColor(30);
+      doc.rect(40, 220, 520, 36, 'F');
+      doc.setFontSize(10); doc.setTextColor(10); doc.text(product.desc, 48, 245);
+
+      // 12-week table
+      doc.setFontSize(11); doc.setTextColor(0);
+      let startY = 270; const rowH = 18; doc.text('12-Week Plan', 40, startY-8);
+      // table header
+      doc.setFillColor(230,230,230); doc.rect(40, startY, 520, rowH, 'F');
+      doc.setTextColor(10); doc.text('Week', 48, startY + 13); doc.text('Focus Area', 100, startY + 13); doc.text('Key Drills', 260, startY + 13);
+      startY += rowH;
+      for(let w=1; w<=12; w++){
+        const focus = ['Footwork','Net play','Smash power','Defense','Consistency','Speed','Placement','Endurance','Tactical','Variation','Match play','Review'][ (w-1)%12 ];
+        const drills = sample ? 'Overview exercises' : `Drill A: 3x12, Drill B: 5x6, Drill C: 10 min`;
+        if(startY > 730){ doc.addPage(); startY = 40; }
+        if(w%2===0) doc.setFillColor(250,250,250); else doc.setFillColor(255,255,255);
+        doc.rect(40, startY, 520, rowH, 'F');
+        doc.setTextColor(10); doc.text(String(w), 48, startY + 13); doc.text(focus, 100, startY + 13); doc.text(drills, 260, startY + 13);
+        startY += rowH;
+      }
+
+      // attachments / assets (example links) — in PDF we list them as text
+      if(startY > 660){ doc.addPage(); startY = 40; }
+      doc.setFontSize(11); doc.text('Attachments & Resources', 40, startY + 18);
+      doc.setFontSize(10); doc.setTextColor(30);
+      const assets = [
+        {label:'Warmup video', url:'https://example.com/assets/warmup.mp4'},
+        {label:'Drill PDF sheet', url:'https://example.com/assets/drill_sheet.pdf'}
+      ];
+      let ay = startY + 36;
+      assets.forEach(a => { doc.text(`• ${a.label}: ${a.url}`, 48, ay); ay += 14; });
+
+      // final note
+      doc.setFontSize(9); doc.setTextColor(120); doc.text(sample ? 'Sample PDF — buy the full plan to unlock all content.' : 'Thank you for your purchase! Good luck and train smart.', 40, ay + 20);
+
+      // Save
+      const filename = (product.title.replace(/[^a-z0-9]/gi,'_') + (sample ? '_sample.pdf' : '.pdf'));
+      doc.save(filename);
+    }
+
+    function handlePlanDownload(productId){
+      const p = PRODUCTS.find(x=>x.id===productId);
+      if(!p) return;
+      if(hasPurchasedProduct(productId)){
+        // generate full PDF (branded)
+        generateTrainingPlanPDF(p, false);
+      } else {
+        if(confirm('This is a paid training plan. Would you like to purchase it now?')){
+          addToCart(productId); openCheckout();
+        }
+      }
+    }
+
+    // ---------- Small helpers ----------
+    function debounce(fn, wait){ let t; return function(...a){ clearTimeout(t); t=setTimeout(()=>fn.apply(this,a), wait); } }
+
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // keyboard ESC to close modal/drawer
+    document.addEventListener('keydown', e=>{
+      if(e.key==='Escape'){
+        cartDrawer.classList.remove('open'); cartDrawer.setAttribute('aria-hidden','true');
+        checkoutModal.classList.remove('open'); checkoutModal.setAttribute('aria-hidden','true');
+        productModal.classList.remove('open'); productModal.setAttribute('aria-hidden','true');
+      }
+    });
+
+  </script>
 </body>
 </html>
+
+
+
