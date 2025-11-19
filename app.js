@@ -7,7 +7,7 @@ const PRODUCTS = [
     category: 'racket',
     price: 11999,
     desc: 'Lightweight control racket — excellent repulsion and quick handling for singles & doubles.',
-    img: 'https://images.unsplash.com/photo-1526403224740-5c5ae39d0e4c?q=80&w=900&auto=format&fit=crop'
+    img: 'https://images.unsplash.com/photo-1526403224740-5c5ae39d0e4c?auto=format&fit=crop&w=1000&q=80'
   },
   {
     id: 'r02',
@@ -15,7 +15,7 @@ const PRODUCTS = [
     category: 'racket',
     price: 13999,
     desc: 'High-power frame for aggressive smashers. Stiff shaft for extra power.',
-    img: 'https://images.unsplash.com/photo-1534367618495-09a4f6c6b2e5?q=80&w=900&auto=format&fit=crop'
+    img: 'https://images.unsplash.com/photo-1534367618495-09a4f6c6b2e5?auto=format&fit=crop&w=1000&q=80'
   },
   {
     id: 's01',
@@ -23,33 +23,34 @@ const PRODUCTS = [
     category: 'shuttle',
     price: 899,
     desc: 'Premium feather shuttlecocks — match grade, consistent flight and durability.',
-    img: 'https://images.unsplash.com/photo-1509228627153-2d2d6f9f8b5b?q=80&w=900&auto=format&fit=crop'
+    img: 'https://images.unsplash.com/photo-1509228627153-2d2d6f9f8b5b?auto=format&fit=crop&w=1000&q=80'
   },
   {
     id: 's02',
     title: 'Li-Ning Synthetic Shuttle (12 pcs)',
     category: 'shuttle',
     price: 499,
-    desc: 'Durable synthetic shuttle for training and long rallies.',
-    img: 'https://images.unsplash.com/photo-1521412644187-c49fa049e84d?q=80&w=900&auto=format&fit=crop'
+    desc: 'Durable synthetic shuttles for training and practice sessions.',
+    img: 'https://images.unsplash.com/photo-1542652734-9f9d2a3fde59?auto=format&fit=crop&w=1000&q=80'
   },
   {
     id: 'g01',
     title: 'Badminton Racket Grip (3 pcs)',
     category: 'accessory',
     price: 249,
-    desc: 'Badminton-specific racket grip — sweat-absorbent and tacky. Perfect for long sessions.',
-    img: 'https://images.unsplash.com/photo-1549921296-3d2bfa3c9f3b?q=80&w=900&auto=format&fit=crop'
+    desc: 'Specifically a badminton racket grip — sweat-absorbent, tacky feel, fits most badminton rackets (3 grips per pack).',
+    img: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1000&q=80'
   },
   {
     id: 'p01',
     title: '12-Week Training Plan (PDF)',
     category: 'plan',
     price: 799,
-    desc: 'Downloadable structured badminton training program with drills, weekly goals & progress tracking.',
-    img: 'https://images.unsplash.com/photo-1542652734-9f9d2a3fde59?q=80&w=900&auto=format&fit=crop'
+    desc: 'Structured 12-week badminton training plan with drills, weekly focuses and progress checks.',
+    img: 'https://images.unsplash.com/photo-1549921296-3d2bfa3c9f3b?auto=format&fit=crop&w=1000&q=80'
   }
 ];
+
 
 
 const INR = n => '₹' + n.toLocaleString('en-IN');
