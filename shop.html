@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Badminton Basics — Shop</title>
+<link rel="stylesheet" href="styles.css">
+<meta name="description" content="Optional shop for gear and downloadable training plans with a mock checkout.">
+</head>
+<body>
+  <!-- header -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand"><span>🏸</span><span>Badminton Basics</span></div>
+      <button class="mobile-toggle" aria-expanded="false">☰</button>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="rules.html">Rules</a>
+        <a href="shots.html">Shots</a>
+        <a href="drills.html">Drills</a>
+        <a href="resources.html">Resources</a>
+        <a href="shop.html" class="btn small">Shop</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero"><div class="container"><h1>Shop (Add-on)</h1><p class="note">Learning comes first — this shop is optional and runs a mock checkout (no real payments).</p></div></section>
+
+    <section class="section">
+      <div class="container">
+        <div class="toolbar">
+          <label>Category
+            <select id="filter" class="select">
+              <option value="all">All</option>
+              <option value="racket">Rackets</option>
+              <option value="shuttle">Shuttlecocks</option>
+              <option value="accessory">Accessories</option>
+              <option value="plan">Training Plans</option>
+            </select>
+          </label>
+          <input id="q" class="input" placeholder="Search products...">
+          <button id="open-cart" class="btn ghost">Cart (<span id="cart-count">0</span>)</button>
+        </div>
+
+        <div id="grid" class="grid-3" style="margin-top:1rem"><!-- JS injects --></div>
+        <p class="note">Tip: For real payments integrate Stripe/Razorpay on the server. This demo only simulates a transaction.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart drawer -->
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>Your Cart</h3>
+      <button id="close-cart" class="ghost btn">Close</button>
+    </div>
+    <div id="items" style="margin-top:.6rem"></div>
+    <div style="border-top:1px solid var(--border);margin-top:.8rem;padding-top:.6rem">
+      <div id="sum" class="note">Subtotal: ₹0</div>
+      <div style="display:flex;gap:.5rem;margin-top:.6rem">
+        <button id="clear" class="btn ghost">Clear</button>
+        <button id="checkout" class="btn">Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Product modal -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 id="mtitle">Product</h3>
+        <button id="mclose" class="close" aria-label="Close">✕</button>
+      </div>
+      <div id="mbody"></div>
+    </div>
+  </div>
+
+  <!-- Checkout modal -->
+  <div id="pay" class="modal" aria-hidden="true">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>Checkout — Demo</h3>
+        <button id="pclose" class="close">✕</button>
+      </div>
+      <form id="form">
+        <label>Name<input class="input" required name="name"></label>
+        <label>Email<input class="input" type="email" required name="email"></label>
+        <label>Address<input class="input" required name="address"></label>
+        <div style="display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem">
+          <button type="button" id="pcancel" class="btn ghost">Cancel</button>
+          <button class="btn" type="submit">Pay now</button>
+        </div>
+      </form>
+      <div id="result" class="note" style="margin-top:.6rem"></div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer"><div class="container"><small>© <span id="y"></span> Badminton Basics</small></div></footer>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('y').textContent=new Date().getFullYear();
+    const t=document.querySelector('.mobile-toggle'), n=document.querySelector('header nav'); t.onclick=()=>{const e=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',!e);n.classList.toggle('open')};
+    document.querySelectorAll('header nav a').forEach(a=>{if(a.getAttribute('href')==='shop.html')a.classList.add('active')});
+  </script>
+</body></html>
