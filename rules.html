@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Badminton Basics — Rules</title>
+<link rel="stylesheet" href="styles.css">
+<meta name="description" content="Badminton rules: scoring, serving, boundaries, lets and faults.">
+</head>
+<body>
+  <!-- header -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand"><span>🏸</span><span>Badminton Basics</span></div>
+      <button class="mobile-toggle" aria-expanded="false">☰</button>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="rules.html">Rules</a>
+        <a href="shots.html">Shots</a>
+        <a href="drills.html">Drills</a>
+        <a href="resources.html">Resources</a>
+        <a href="shop.html" class="btn small">Shop</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero"><div class="container"><h1>Rules & Scoring</h1><p class="note">Quick, practical rules you’ll actually use in play.</p></div></section>
+    <section class="section">
+      <div class="container grid-2">
+        <div class="card">
+          <h3>Match Format</h3>
+          <ul class="clean">
+            <li>Best of 3 games to 21 points (rally scoring).</li>
+            <li>At 20–20, a side must win by 2 points.</li>
+            <li>At 29–29, the next point wins (30).</li>
+          </ul>
+          <h3>Serving Basics</h3>
+          <ul class="clean">
+            <li>Serve diagonally to the correct service box.</li>
+            <li>Underarm action with the shuttle below waist height.</li>
+            <li>Feet stationary until the serve is hit.</li>
+          </ul>
+          <h3>Singles vs Doubles</h3>
+          <ul class="clean">
+            <li>Different side-lines for singles (narrower) and doubles (wider).</li>
+            <li>Service courts rotate based on score (even/odd).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Faults & Lets</h3>
+          <ul class="clean">
+            <li>Shuttle lands out, hits the ceiling or a player’s body.</li>
+            <li>Double hit or carried shuttle.</li>
+            <li>Net contact by racket or body.</li>
+            <li><strong>Let:</strong> rally replayed (e.g., receiver not ready).</li>
+          </ul>
+          <h3>Boundaries</h3>
+          <ul class="clean">
+            <li>Lines are in. Touching a line = in.</li>
+            <li>Singles long & narrow; doubles short & wide (on serve use short service line).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer class="footer"><div class="container"><small>© <span id="y"></span> Badminton Basics</small></div></footer>
+  <script>document.getElementById('y').textContent=new Date().getFullYear();
+  const t=document.querySelector('.mobile-toggle'), n=document.querySelector('header nav'); t.onclick=()=>{const e=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',!e);n.classList.toggle('open')};
+  document.querySelectorAll('header nav a').forEach(a=>{if(a.getAttribute('href')==='rules.html')a.classList.add('active')});</script>
+</body></html>
