@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Badminton Basics — Drills</title>
+<link rel="stylesheet" href="styles.css">
+<meta name="description" content="Footwork, consistency and decision-making drills with simple progressions.">
+</head>
+<body>
+  <!-- header -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand"><span>🏸</span><span>Badminton Basics</span></div>
+      <button class="mobile-toggle" aria-expanded="false">☰</button>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="rules.html">Rules</a>
+        <a href="shots.html">Shots</a>
+        <a href="drills.html">Drills</a>
+        <a href="resources.html">Resources</a>
+        <a href="shop.html" class="btn small">Shop</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero"><div class="container"><h1>Practice Drills</h1><p class="note">Short, focused, and easy to set up.</p></div></section>
+
+    <section class="section">
+      <div class="container grid-3">
+        <div class="card">
+          <h3>Footwork Box (Solo)</h3>
+          <ul class="clean">
+            <li>Place 4 markers in court corners.</li>
+            <li>Split-step, move to marker, shadow stroke, recover.</li>
+            <li>3×60s with 60s rest. Add speed gradually.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Feed & Decide (Partner)</h3>
+          <ul class="clean">
+            <li>Partner alternates clear/drop unpredictably.</li>
+            <li>Respond with clear/drop/block as appropriate.</li>
+            <li>5 rallies × 6 sets; swap roles.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Smash–Recover (Solo/Partner)</h3>
+          <ul class="clean">
+            <li>Shadow smash or fed smash, then quick recover to base.</li>
+            <li>Focus on balance and first step back.</li>
+            <li>4×8 reps each side.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2">
+        <div class="card">
+          <h3>Weekly Template</h3>
+          <ul class="clean">
+            <li>Day 1: Technique + footwork (45–60m)</li>
+            <li>Day 2: Match play (doubles/singles focus)</li>
+            <li>Day 3: Conditioning + mobility</li>
+            <li>Day 4: Review weak shots, light play</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Tracking Progress</h3>
+          <ul class="clean">
+            <li>Test: 10 smashes — count in-court hits.</li>
+            <li>Rally consistency: longest rally length per session.</li>
+            <li>Footwork: time for 10 corner shuttles.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer class="footer"><div class="container"><small>© <span id="y"></span> Badminton Basics</small></div></footer>
+  <script>document.getElementById('y').textContent=new Date().getFullYear();
+  const t=document.querySelector('.mobile-toggle'), n=document.querySelector('header nav'); t.onclick=()=>{const e=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',!e);n.classList.toggle('open')};
+  document.querySelectorAll('header nav a').forEach(a=>{if(a.getAttribute('href')==='drills.html')a.classList.add('active')});</script>
+</body></html>
