@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Badminton Basics — Resources</title>
+<link rel="stylesheet" href="styles.css">
+<meta name="description" content="Official badminton organizations, rules, and useful study links.">
+</head>
+<body>
+  <!-- header -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand"><span>🏸</span><span>Badminton Basics</span></div>
+      <button class="mobile-toggle" aria-expanded="false">☰</button>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="rules.html">Rules</a>
+        <a href="shots.html">Shots</a>
+        <a href="drills.html">Drills</a>
+        <a href="resources.html">Resources</a>
+        <a href="shop.html" class="btn small">Shop</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero"><div class="container"><h1>Official Resources & Further Reading</h1><p class="note">Learn from governing bodies and trusted organizations.</p></div></section>
+
+    <section class="section">
+      <div class="container grid-2">
+        <div class="card">
+          <h3>Governing Bodies</h3>
+          <ul class="clean">
+            <li><a href="https://bwfbadminton.com" target="_blank" rel="noopener">Badminton World Federation (BWF)</a> — news, tournaments, development.</li>
+            <li><a href="https://corporate.bwfbadminton.com/about/handbook/" target="_blank" rel="noopener">BWF Handbook & Laws</a> — official rules & regulations.</li>
+            <li><a href="https://www.badmintonindia.org/" target="_blank" rel="noopener">Badminton Association of India</a> — national body & events.</li>
+            <li><a href="https://www.badmintonengland.co.uk/" target="_blank" rel="noopener">Badminton England</a> — pathways & coaching resources.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Learning & Coaching</h3>
+          <ul class="clean">
+            <li>BWF <a href="https://development.bwfbadminton.com" target="_blank" rel="noopener">Shuttle Time</a> — free beginner coaching resources.</li>
+            <li><a href="https://bwfbadminton.com/rules/" target="_blank" rel="noopener">Rules Overview (BWF)</a> — quick access to laws & updates.</li>
+            <li>Local federation sites for calendars, ranking and coach directories.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer class="footer"><div class="container"><small>© <span id="y"></span> Badminton Basics</small></div></footer>
+  <script>document.getElementById('y').textContent=new Date().getFullYear();
+  const t=document.querySelector('.mobile-toggle'), n=document.querySelector('header nav'); t.onclick=()=>{const e=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',!e);n.classList.toggle('open')};
+  document.querySelectorAll('header nav a').forEach(a=>{if(a.getAttribute('href')==='resources.html')a.classList.add('active')});</script>
+</body></html>
