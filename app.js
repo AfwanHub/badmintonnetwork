@@ -1,10 +1,56 @@
 // ----- Data -----
+// ===== NEW PRODUCT LIST =====
 const PRODUCTS = [
-  {id:'r1',title:'AeroStrike Pro Racket',category:'racket',price:6499,desc:'Lightweight carbon frame for aggressive smashes.',img:'https://images.unsplash.com/photo-1526403224740-5c5ae39d0e4c?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3'},
-  {id:'s1',title:'Pro Shuttlecock (12pc)',category:'shuttle',price:499,desc:'Durable feather shuttlecock, match-grade.',img:'https://images.unsplash.com/photo-1509228627153-2d2d6f9f8b5b?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3'},
-  {id:'a1',title:'Comfort Grip (3 pcs)',category:'accessory',price:199,desc:'Sweat-absorbent grips for better hold.',img:'https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3'},
-  {id:'p1',title:'12-Week Training Plan (PDF)',category:'plan',price:799,desc:'Downloadable plan with drills and progress notes.',img:'https://images.unsplash.com/photo-1549921296-3d2bfa3c9f3b?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3'}
+  {
+    id: 'r01',
+    title: 'Yonex Nanoflare 700 (Racket)',
+    category: 'racket',
+    price: 11999,
+    desc: 'Lightweight control racket — excellent repulsion and quick handling for singles & doubles.',
+    img: 'https://images.unsplash.com/photo-1526403224740-5c5ae39d0e4c?q=80&w=900&auto=format&fit=crop'
+  },
+  {
+    id: 'r02',
+    title: 'Victor Thruster K 9900 (Racket)',
+    category: 'racket',
+    price: 13999,
+    desc: 'High-power frame for aggressive smashers. Stiff shaft for extra power.',
+    img: 'https://images.unsplash.com/photo-1534367618495-09a4f6c6b2e5?q=80&w=900&auto=format&fit=crop'
+  },
+  {
+    id: 's01',
+    title: 'Yonex Aerosensa Feather Shuttle (12 pcs)',
+    category: 'shuttle',
+    price: 899,
+    desc: 'Premium feather shuttlecocks — match grade, consistent flight and durability.',
+    img: 'https://images.unsplash.com/photo-1509228627153-2d2d6f9f8b5b?q=80&w=900&auto=format&fit=crop'
+  },
+  {
+    id: 's02',
+    title: 'Li-Ning Synthetic Shuttle (12 pcs)',
+    category: 'shuttle',
+    price: 499,
+    desc: 'Durable synthetic shuttle for training and long rallies.',
+    img: 'https://images.unsplash.com/photo-1521412644187-c49fa049e84d?q=80&w=900&auto=format&fit=crop'
+  },
+  {
+    id: 'g01',
+    title: 'Badminton Racket Grip (3 pcs)',
+    category: 'accessory',
+    price: 249,
+    desc: 'Badminton-specific racket grip — sweat-absorbent and tacky. Perfect for long sessions.',
+    img: 'https://images.unsplash.com/photo-1549921296-3d2bfa3c9f3b?q=80&w=900&auto=format&fit=crop'
+  },
+  {
+    id: 'p01',
+    title: '12-Week Training Plan (PDF)',
+    category: 'plan',
+    price: 799,
+    desc: 'Downloadable structured badminton training program with drills, weekly goals & progress tracking.',
+    img: 'https://images.unsplash.com/photo-1542652734-9f9d2a3fde59?q=80&w=900&auto=format&fit=crop'
+  }
 ];
+
 
 const INR = n => '₹' + n.toLocaleString('en-IN');
 const getCart = () => JSON.parse(localStorage.getItem('bb_cart') || '{}');
