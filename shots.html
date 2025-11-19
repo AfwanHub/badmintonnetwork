@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Badminton Basics — Shots</title>
+<link rel="stylesheet" href="styles.css">
+<meta name="description" content="Clear, drop, smash, drive — cues, mistakes, and quick fixes.">
+</head>
+<body>
+  <!-- header -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand"><span>🏸</span><span>Badminton Basics</span></div>
+      <button class="mobile-toggle" aria-expanded="false">☰</button>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="rules.html">Rules</a>
+        <a href="shots.html">Shots</a>
+        <a href="drills.html">Drills</a>
+        <a href="resources.html">Resources</a>
+        <a href="shop.html" class="btn small">Shop</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero"><div class="container"><h1>Shot Technique</h1><p class="note">Key cues, common mistakes, and simple fixes.</p></div></section>
+    <section class="section">
+      <div class="container grid-4">
+        <article class="card product">
+          <div class="media"><img src="https://images.unsplash.com/photo-1534367618495-09a4f6c6b2e5?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Clear"></div>
+          <h4>Clear</h4>
+          <p class="note"><strong>Cue:</strong> Side-on, reach high, whip with forearm + wrist. <strong>Fix:</strong> Contact too low? Start earlier and load shoulder.</p>
+        </article>
+        <article class="card product">
+          <div class="media"><img src="https://images.unsplash.com/photo-1549921296-3d2bfa3c9f3b?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Drop"></div>
+          <h4>Drop</h4>
+          <p class="note"><strong>Cue:</strong> Same swing as clear, soften at impact. <strong>Fix:</strong> Too high? Slice slightly or contact earlier.</p>
+        </article>
+        <article class="card product">
+          <div class="media"><img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Smash"></div>
+          <h4>Smash</h4>
+          <p class="note"><strong>Cue:</strong> Elbow leads, snap down; land balanced. <strong>Fix:</strong> Lacking power? Use core rotation and faster racket head.</p>
+        </article>
+        <article class="card product">
+          <div class="media"><img src="https://images.unsplash.com/photo-1509228627153-2d2d6f9f8b5b?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3" alt="Drive"></div>
+          <h4>Drive</h4>
+          <p class="note"><strong>Cue:</strong> Compact push. <strong>Fix:</strong> Lifting? Keep racket high and shorten the backswing.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2">
+        <div class="card">
+          <h3>Grip Basics</h3>
+          <ul class="clean">
+            <li>Relaxed handshake grip; space between palm and handle.</li>
+            <li>Turn the grip (pronation/supination) rather than big arm swings.</li>
+            <li>Adjust for backhand by rotating the grip slightly.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Contact & Timing</h3>
+          <ul class="clean">
+            <li>Hit in front of your body, at the highest comfortable point.</li>
+            <li>Split-step as your opponent hits; move on the bounce.</li>
+            <li>Recover toward base position immediately after contact.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer class="footer"><div class="container"><small>© <span id="y"></span> Badminton Basics</small></div></footer>
+  <script>document.getElementById('y').textContent=new Date().getFullYear();
+  const t=document.querySelector('.mobile-toggle'), n=document.querySelector('header nav'); t.onclick=()=>{const e=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',!e);n.classList.toggle('open')};
+  document.querySelectorAll('header nav a').forEach(a=>{if(a.getAttribute('href')==='shots.html')a.classList.add('active')});</script>
+</body></html>
