@@ -71,4 +71,37 @@ input:focus, select:focus, button:focus, a:focus{outline:3px solid var(--ring);o
   .mobile-toggle{display:block}
   nav{position:absolute;right:1rem;top:60px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:.5rem;display:none;flex-direction:column}
   nav.open{display:flex}
+  .shot-group{
+  margin-bottom:1rem;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:#fff;
+  padding:.6rem .9rem;
+}
+.shot-group summary{
+  font-weight:700;
+  cursor:pointer;
+  list-style:none;
+}
+.shot-group summary::-webkit-details-marker{display:none}
+.shot-group summary::after{
+  content:"▾";
+  float:right;
+  font-size:.8rem;
+  color:var(--muted);
+}
+.shot-group[open] summary::after{content:"▴"}
+.shot-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:.8rem;
+  margin-top:.6rem;
+}
+.shot-grid article{
+  background:var(--card);
+  border-radius:10px;
+  padding:.6rem .7rem;
+}
+.shot-grid h4{margin:.1rem 0 .2rem;}
+
 }
