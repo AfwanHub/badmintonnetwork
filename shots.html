@@ -24,101 +24,327 @@
     </div>
   </header>
 
-  <main>
-   <section class="section">
-  <div class="container">
-    <h1>Badminton Shots</h1>
-    <p class="note">Click a section to expand and see how each shot is played.</p>
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Shot Technique</h1>
+      <p class="note">Tap through the categories and open cards for quick cues, when to use a shot, and common mistakes.</p>
+    </div>
+  </section>
 
-    <!-- Serves -->
-    <details class="shot-group" open>
-      <summary>1. Serves — starting the rally</summary>
-      <div class="shot-grid">
-        <article>
-          <h4>High Serve (Forehand)</h4>
-          <p><strong>Use it:</strong> Mainly in singles to push opponent deep.</p>
-          <p><strong>How:</strong> Stand sideways, drop shuttle in front, swing up and forward so it travels high and deep to the back line.</p>
-        </article>
-
-        <article>
-          <h4>Low Serve (Backhand)</h4>
-          <p><strong>Use it:</strong> Doubles & singles to keep shuttle tight to the net.</p>
-          <p><strong>How:</strong> Racket in front of body, short push, hit the base lightly so it just clears the net and lands near the service line.</p>
-        </article>
-
-        <article>
-          <h4>Flick Serve</h4>
-          <p><strong>Use it:</strong> Surprise when opponent stands too close to net.</p>
-          <p><strong>How:</strong> Same preparation as low serve, then quick wrist flick to send shuttle high and to the back corners.</p>
-        </article>
-
-        <article>
-          <h4>Drive Serve</h4>
-          <p><strong>Use it:</strong> Rare, risky; fast and flat to catch receiver off guard.</p>
-          <p><strong>How:</strong> Punch the shuttle flat towards back corners; only when receiver is unprepared.</p>
-        </article>
+  <!-- Tabs -->
+  <section class="section">
+    <div class="container">
+      <div class="shot-tabs">
+        <button class="tab-button active" data-tab="serves">Serves</button>
+        <button class="tab-button" data-tab="overhead">Overhead Strokes</button>
+        <button class="tab-button" data-tab="net">Net & Defensive</button>
+        <button class="tab-button" data-tab="trick">Trick & Flat Shots</button>
       </div>
-    </details>
 
-    <!-- Overhead Strokes -->
-    <details class="shot-group">
-      <summary>2. Overhead Strokes — clears, drops, smashes</summary>
-      <div class="shot-grid">
-        <!-- keep each article short like below, you can add more -->
-        <article>
-          <h4>Forehand Clear</h4>
-          <p><strong>Goal:</strong> Push opponent to back court, give yourself time.</p>
-          <p><strong>Key cues:</strong> Side-on stance, contact above head, long smooth swing.</p>
-        </article>
+      <!-- TAB: Serves -->
+      <div class="tab-panel active" id="tab-serves">
+        <div class="grid-3">
+          <!-- High Serve -->
+          <article class="shot-card">
+            <img src="assets/images/serve_high.jpg" alt="High serve in badminton">
+            <div class="shot-meta">
+              <h3>High Serve (Forehand)</h3>
+              <div class="pill-row">
+                <span class="pill">Singles</span>
+                <span class="pill">Start of rally</span>
+              </div>
+              <ul>
+                <li>Long, high arc to the back of opponent’s court.</li>
+                <li>Forehand grip, swing from low to high with full follow-through.</li>
+                <li>Use when you want to push opponent to the rear court.</li>
+              </ul>
+              <button class="more-btn" data-more>More details</button>
+              <div class="more-text">
+                <p><strong>Common mistake:</strong> Serving too short so opponent can smash. Aim just inside the back line.</p>
+                <p><strong>Key cue:</strong> Relaxed arm, hit shuttle at waist height in front of body, finish with racket pointing upwards.</p>
+              </div>
+            </div>
+          </article>
 
-        <article>
-          <h4>Forehand Drop Shot</h4>
-          <p><strong>Goal:</strong> Bring opponent forward after a clear or smash threat.</p>
-          <p><strong>Key cues:</strong> Same swing as clear, then soften at contact so shuttle falls near net.</p>
-        </article>
+          <!-- Low Serve -->
+          <article class="shot-card">
+            <img src="assets/images/serve_low.jpg" alt="Low backhand serve in badminton">
+            <div class="shot-meta">
+              <h3>Low Serve (Backhand)</h3>
+              <div class="pill-row">
+                <span class="pill">Doubles</span>
+                <span class="pill">Tight over net</span>
+              </div>
+              <ul>
+                <li>Short, tight serve landing just past the front service line.</li>
+                <li>Backhand grip, small push, shuttle travels low and flat.</li>
+                <li>Use in doubles to prevent opponent from attacking early.</li>
+              </ul>
+              <button class="more-btn" data-more>More details</button>
+              <div class="more-text">
+                <p><strong>Common mistake:</strong> Lifting the shuttle too high. Keep racket head just below the waist and contact soft.</p>
+                <p><strong>Key cue:</strong> Freeze for a second after the serve to avoid serving faults.</p>
+              </div>
+            </div>
+          </article>
 
-        <article>
-          <h4>Forehand Smash</h4>
-          <p><strong>Goal:</strong> Fast, downward winner or force a weak reply.</p>
-          <p><strong>Key cues:</strong> Jump or lunge, hit at highest point, whip forearm + wrist, recover quickly.</p>
-        </article>
+          <!-- Flick Serve -->
+          <article class="shot-card">
+            <img src="assets/images/serve_flick.jpg" alt="Flick serve in badminton">
+            <div class="shot-meta">
+              <h3>Flick Serve</h3>
+              <div class="pill-row">
+                <span class="pill">Deception</span>
+                <span class="pill">Doubles</span>
+              </div>
+              <ul>
+                <li>Looks like a low serve but goes fast to the back court.</li>
+                <li>Small wrist action at the last moment to generate height.</li>
+                <li>Use when receiver stands too close to the service line.</li>
+              </ul>
+              <button class="more-btn" data-more>More details</button>
+              <div class="more-text">
+                <p><strong>Common mistake:</strong> Telegraphing the movement. Practise same stance and rhythm as low serve.</p>
+                <p><strong>Key cue:</strong> Hold the shuttle a bit higher, then “flick” with quick wrist extension.</p>
+              </div>
+            </div>
+          </article>
+        </div>
 
-        <article>
-          <h4>Backhand Clear</h4>
-          <p><strong>Goal:</strong> Rescue when shuttle is behind your body.</p>
-          <p><strong>Key cues:</strong> Turn back to net, use thumb grip, snap forearm and wrist.</p>
-        </article>
+        <!-- list of all serves -->
+        <details class="all-list">
+          <summary>See full list of serve variations</summary>
+          <p>High serve, low serve, flick serve, drive serve, backhand high serve, forehand low serve.</p>
+        </details>
       </div>
-      <p class="note">Advanced: jump smash, slice smash, slice drop, deceptive clear (you can describe those in 1–2 lines each below the grid).</p>
-    </details>
 
-    <!-- Net Shots -->
-    <details class="shot-group">
-      <summary>3. Net Shots — soft touch at the net</summary>
-      <div class="shot-grid">
-        <article>
-          <h4>Net Shot</h4>
-          <p><strong>Goal:</strong> Make shuttle tumble just over the net.</p>
-          <p><strong>How:</strong> Racket in front, soft brush under shuttle, finish with racket head pointing slightly down.</p>
-        </article>
-        <article>
-          <h4>Net Kill</h4>
-          <p><strong>Goal:</strong> Finish a loose net shot.</p>
-          <p><strong>How:</strong> Short, sharp tap downwards, keep racket high.</p>
-        </article>
-        <article>
-          <h4>Net Lift</h4>
-          <p><strong>Goal:</strong> Defend at net by lifting shuttle high to back court.</p>
-          <p><strong>How:</strong> Use underhand stroke, brush under the shuttle and follow through upwards.</p>
-        </article>
+      <!-- TAB: Overhead -->
+      <div class="tab-panel" id="tab-overhead">
+        <div class="grid-3">
+          <!-- Clear -->
+          <article class="shot-card">
+            <img src="assets/images/overhead_clear.jpg" alt="Overhead clear shot">
+            <div class="shot-meta">
+              <h3>Forehand Clear</h3>
+              <div class="pill-row">
+                <span class="pill">Defensive</span>
+                <span class="pill">High & deep</span>
+              </div>
+              <ul>
+                <li>Hit high from rear court to rear court.</li>
+                <li>Side-on stance, contact above shoulder, full follow-through.</li>
+                <li>Use to reset the rally or push opponent back.</li>
+              </ul>
+              <button class="more-btn" data-more>More details</button>
+              <div class="more-text">
+                <p><strong>Common mistake:</strong> Contact too low → shuttle goes short. Move early and reach up.</p>
+                <p><strong>Advanced:</strong> Deceptive clear by “holding” and playing late, or using cross-court clear.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Drop -->
+          <article class="shot-card">
+            <img src="assets/images/overhead_drop.jpg" alt="Overhead drop shot">
+            <div class="shot-meta">
+              <h3>Forehand Drop Shot</h3>
+              <div class="pill-row">
+                <span class="pill">Control</span>
+                <span class="pill">Front court</span>
+              </div>
+              <ul>
+                <li>Soft shot from rear court falling just over the net.</li>
+                <li>Same preparation as clear/smash, reduce power at impact.</li>
+                <li>Use to drag opponent forwards after pushing them back.</li>
+              </ul>
+              <button class="more-btn" data-more>More details</button>
+              <div class="more-text">
+                <p><strong>Deception:</strong> Slice across the shuttle to create a slower, spinning trajectory (slice drop).</p>
+                <p><strong>Common mistake:</strong> Hitting too high → easy kill. Aim to pass just above the net tape.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Smash -->
+          <article class="shot-card">
+            <img src="assets/images/overhead_smash.jpg" alt="Badminton smash">
+            <div class="shot-meta">
+              <h3>Smash & Jump Smash</h3>
+              <div class="pill-row">
+                <span class="pill">Attacking</span>
+                <span class="pill">Finish point</span>
+              </div>
+              <ul>
+                <li>Fast, downward shot aimed at body or empty space.</li>
+                <li>Rotate hips and shoulders, snap forearm and wrist.</li>
+                <li>Jump smash: take off with both feet, hit at highest point, land balanced.</li>
+              </ul>
+              <button class="more-btn" data-more>More details</button>
+              <div class="more-text">
+                <p><strong>Common mistake:</strong> Forgetting recovery. Always take one quick step back to base after landing.</p>
+                <p><strong>Variation:</strong> Slice smash and cross-court smash for angles and deception.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <details class="all-list">
+          <summary>See full list of overhead strokes</summary>
+          <p>Forehand clear, backhand clear, forehand & backhand drop, forehand smash, backhand smash (advanced), jump smash, slice smash, slice drop, deceptive clear.</p>
+        </details>
       </div>
-    </details>
 
-    <!-- You can add more groups for Defensive Shots, Flat Shots, Trick Shots in the same pattern -->
-  </div>
-</section>
+      <!-- TAB: Net & Defensive -->
+      <div class="tab-panel" id="tab-net">
+        <div class="grid-3">
+          <!-- Net shot -->
+          <article class="shot-card">
+            <img src="assets/images/net_shot.jpg" alt="Net shot in badminton">
+            <div class="shot-meta">
+              <h3>Net Shot & Hairpin</h3>
+              <div class="pill-row">
+                <span class="pill">Control</span>
+                <span class="pill">Front court</span>
+              </div>
+              <ul>
+                <li>Played close to the net to force a weak lift.</li>
+                <li>Short swing, brush the shuttle slightly upwards.</li>
+                <li>Hairpin: the shuttle travels tight over net then drops steeply.</li>
+              </ul>
+              <button class="more-btn" data-more>More details</button>
+              <div class="more-text">
+                <p><strong>Key cue:</strong> Racket held high in front, lunge with front knee bent, body weight forward.</p>
+                <p><strong>Variation:</strong> Spinning net shot and cross-court net shot for more deception.</p>
+              </div>
+            </div>
+          </article>
 
-  </main>
+          <!-- Net lift / defensive lift -->
+          <article class="shot-card">
+            <img src="assets/images/net_lift.jpg" alt="Net lift in badminton">
+            <div class="shot-meta">
+              <h3>Net Lift / Defensive Lift</h3>
+              <div class="pill-row">
+                <span class="pill">Defensive</span>
+                <span class="pill">High & deep</span>
+              </div>
+              <ul>
+                <li>Lift from the front or midcourt high to opponent’s rear court.</li>
+                <li>Use when under pressure to gain time to recover.</li>
+                <li>Can be played forehand or backhand.</li>
+              </ul>
+              <button class="more-btn" data-more>More details</button>
+              <div class="more-text">
+                <p><strong>Common mistake:</strong> Lifting short → easy smash. Aim deep and high, especially in singles.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Block / Drive defense -->
+          <article class="shot-card">
+            <img src="assets/images/defense_block.jpg" alt="Defensive block shot">
+            <div class="shot-meta">
+              <h3>Block & Drive Defense</h3>
+              <div class="pill-row">
+                <span class="pill">Return smash</span>
+                <span class="pill">Doubles</span>
+              </div>
+              <ul>
+                <li>Soft block to the net or quick drive back at the attacker.</li>
+                <li>Racket up in front, small push using fingers, not big swings.</li>
+                <li>Use to change defense into attack.</li>
+              </ul>
+              <button class="more-btn" data-more>More details</button>
+              <div class="more-text">
+                <p><strong>Key cue:</strong> Stay low, weight on front of feet, move the racket early into the shuttle’s path.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <details class="all-list">
+          <summary>See full list of net & defensive shots</summary>
+          <p>Net shot, spinning net shot, hairpin net shot, net kill, forehand & backhand net lift, defensive lift, block shot, drive defense.</p>
+        </details>
+      </div>
+
+      <!-- TAB: Trick & Flat -->
+      <div class="tab-panel" id="tab-trick">
+        <div class="grid-3">
+          <!-- Drive & push -->
+          <article class="shot-card">
+            <img src="assets/images/flat_drive.jpg" alt="Flat drive shot">
+            <div class="shot-meta">
+              <h3>Drive & Push Shot</h3>
+              <div class="pill-row">
+                <span class="pill">Fast rallies</span>
+                <span class="pill">Midcourt</span>
+              </div>
+              <ul>
+                <li>Flat shots hit horizontally over the net.</li>
+                <li>Short swing using forearm and fingers, racket head in front.</li>
+                <li>Push shot: guide shuttle into spaces, especially at the body.</li>
+              </ul>
+              <button class="more-btn" data-more>More details</button>
+              <div class="more-text">
+                <p><strong>Common mistake:</strong> Swinging too big → shuttle goes out. Keep compact and relaxed.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Deception -->
+          <article class="shot-card">
+            <img src="assets/images/trick_hold_flick.jpg" alt="Hold and flick deceptive shot">
+            <div class="shot-meta">
+              <h3>Hold-and-Flick & Deceptive Drop</h3>
+              <div class="pill-row">
+                <span class="pill">Advanced</span>
+                <span class="pill">Deception</span>
+              </div>
+              <ul>
+                <li>“Hold” the shuttle longer, then suddenly flick to another corner.</li>
+                <li>Can be used for clears, drops, and cross-court shots.</li>
+                <li>Use only after you have consistent basic shots.</li>
+              </ul>
+              <button class="more-btn" data-more>More details</button>
+              <div class="more-text">
+                <p><strong>Examples:</strong> Reverse slice drop, backhand trick flick, deceptive clear.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cross-court -->
+          <article class="shot-card">
+            <img src="assets/images/cross_court.jpg" alt="Cross court badminton shot">
+            <div class="shot-meta">
+              <h3>Cross-Court Variations</h3>
+              <div class="pill-row">
+                <span class="pill">Open space</span>
+                <span class="pill">Angles</span>
+              </div>
+              <ul>
+                <li>Cross-court drops and smashes to move opponent diagonally.</li>
+                <li>Need good body rotation and precise control.</li>
+                <li>Best used when opponent is late moving back.</li>
+              </ul>
+              <button class="more-btn" data-more>More details</button>
+              <div class="more-text">
+                <p><strong>Warning:</strong> If played too slow, cross-court shots open your own court. Choose the right moment.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <details class="all-list">
+          <summary>See full list of trick & flat shots</summary>
+          <p>Drive shot (forehand/backhand), push shot, pull shot, reverse slice drop, spinning net shot, cross-court net/drop/smash, hold-and-flick, deceptive clear, backhand trick flick.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
 
   <!-- footer -->
   <footer class="footer">
